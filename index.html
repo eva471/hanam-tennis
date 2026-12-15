@@ -4,8 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>하남여성회 경기이사 전용 테니스 대진표 생성기</title>
-    <meta property="og:title" content="하남여성회 경기이사 전용 테니스 대진표 생성기">
-    <meta property="og:description" content="하남여성회 테니스 클럽 공정 대진표 · 도착순/라운드유지/휴식자교체 지원">
     <!-- Tailwind CSS 로드 -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Noto Sans KR & Inter -->
@@ -68,7 +66,7 @@
                 </div>
                 <div>
                     <h1 id="header-club-title" class="text-lg sm:text-xl font-black tracking-tight leading-tight">하남여성회 테니스</h1>
-                    <p class="text-xs text-blue-100 font-medium">경기이사 전용 · 도착순/라운드유지/휴식자교체</p>
+                    <p class="text-xs text-blue-100 font-medium">경기이사 전용 · 게스트 우선배정 · 늦참/조퇴</p>
                 </div>
             </div>
             <button type="button" onclick="openAddClubModal()" class="text-xs bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-full font-bold text-blue-200 border border-white/25 transition btn-press">
@@ -83,7 +81,7 @@
             </div>
         </div>
 
-        <!-- 상단 탭: 대진표 짜기 / 회원관리(총 인원 표시) -->
+        <!-- 상단 탭: 대진표 짜기 / 회원관리 -->
         <nav class="max-w-xl mx-auto grid grid-cols-2 bg-court-dark/60 border-t border-white/15">
             <button id="tab-btn-match" onclick="switchTab('match')" class="py-3 text-base font-black text-center border-b-4 border-[#FEE500] text-white bg-white/10 transition">
                 🎾 대진표 짜기
@@ -101,19 +99,19 @@
         <!-- 탭 1: 대진표 짜기 화면 -->
         <!-- ========================================== -->
         <div id="view-match" class="space-y-5">
-            <!-- 1단계: 오늘 출석 체크 -->
+            <!-- 1단계: 가져온 오늘 참석자 확인 및 게스트·늦참 설정 -->
             <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-5">
                 <div class="flex items-center justify-between mb-3">
                     <div>
                         <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-1.5">
                             <span class="bg-court text-white text-xs font-bold px-2 py-0.5 rounded-md">1단계</span>
-                            오늘 참석자 선택
+                            오늘 참석자 · 도착 순번 지정
                         </h2>
-                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">코트에 오신 순서대로 터치하면 1번, 2번... 도착 순번이 붙습니다</p>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">도착한 순서대로 터치하면 1번, 2번... 순번이 매겨집니다</p>
                     </div>
                     <div class="flex gap-1.5">
-                        <button type="button" onclick="toggleAllAttendance(true)" class="text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg transition btn-press">전체선택</button>
-                        <button type="button" onclick="toggleAllAttendance(false)" class="text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg transition btn-press">선택해제</button>
+                        <button type="button" onclick="resetArrivalOrder()" class="text-xs sm:text-sm font-bold bg-blue-50 hover:bg-blue-100 text-court border border-blue-200 px-2.5 py-1.5 rounded-lg transition btn-press">순번 초기화</button>
+                        <button type="button" onclick="switchTab('members')" class="text-xs sm:text-sm font-extrabold bg-court text-white hover:bg-court-dark px-3 py-1.5 rounded-lg transition btn-press">+ 참석자 수정</button>
                     </div>
                 </div>
 
@@ -133,10 +131,35 @@
                         <div class="text-xs text-amber-700 font-bold">🟡 B조</div>
                         <div class="text-xl font-black text-amber-600"><span id="count-group-b">0</span><span class="text-sm font-bold text-slate-600">명</span></div>
                     </div>
+                    <div class="h-8 w-px bg-slate-200"></div>
+                    <div>
+                        <div class="text-xs text-emerald-700 font-bold">🎟️ 게스트</div>
+                        <div class="text-xl font-black text-emerald-600"><span id="count-guest">0</span><span class="text-sm font-bold text-slate-600">명</span></div>
+                    </div>
                 </div>
 
-                <!-- 회원 출석 칩 그리드 -->
-                <div id="attendance-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-2">
+                <!-- 오늘 게스트(초대 손님) 즉시 추가 영역 -->
+                <div class="bg-emerald-50/80 border border-emerald-200/90 rounded-xl p-3 mb-3.5">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs sm:text-sm font-extrabold text-emerald-950">🎟️ 오늘 게스트 추가 <span class="text-[11px] font-medium text-emerald-800">(휴식 최소화 · 우선 배정)</span></span>
+                    </div>
+                    <div class="flex gap-1.5">
+                        <input type="text" id="quick-guest-name" placeholder="게스트 성함 (예: 김손님)" class="flex-1 text-sm border border-emerald-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:border-emerald-600" onkeydown="if(event.key==='Enter') addTodayGuest()">
+                        <select id="quick-guest-group" class="text-xs sm:text-sm font-bold border border-emerald-300 rounded-lg px-2 py-2 bg-white focus:outline-none focus:border-emerald-600">
+                            <option value="A">A조급</option>
+                            <option value="B">B조급</option>
+                        </select>
+                        <button type="button" onclick="addTodayGuest()" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-black px-3.5 py-2 rounded-lg whitespace-nowrap transition btn-press">
+                            + 게스트
+                        </button>
+                    </div>
+                    <div id="today-guests-chips" class="hidden flex flex-wrap gap-1.5 mt-2.5 pt-2 border-t border-emerald-200/70">
+                        <!-- 오늘 추가된 게스트 칩 목록 -->
+                    </div>
+                </div>
+
+                <!-- 선택된 오늘 참석자 칩 목록 -->
+                <div id="attendance-grid" class="flex flex-wrap gap-2">
                     <!-- JS 동적 렌더링 -->
                 </div>
 
@@ -147,7 +170,7 @@
                             <span class="text-base">⏰</span>
                             <div>
                                 <div class="text-sm font-extrabold text-amber-950">늦참 / 조퇴 라운드 지정 <span id="late-early-badge" class="hidden ml-1 bg-amber-600 text-white text-[11px] px-2 py-0.5 rounded-full">0명 설정됨</span></div>
-                                <div class="text-[11px] text-amber-800">11시 합류(2R부터) 또는 먼저 귀가하시는 분이 있으면 눌러주세요</div>
+                                <div class="text-[11px] text-amber-800">2R부터 합류하거나 먼저 귀가하시는 분이 있으면 눌러주세요</div>
                             </div>
                         </div>
                         <span id="late-early-arrow" class="text-amber-800 font-black text-sm">▼ 펼치기</span>
@@ -165,8 +188,20 @@
                 </div>
             </section>
 
-            <!-- 2단계: 경기 설정 -->
-            <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-5 space-y-4">
+            <!-- 4명 미만 선택 시 안내 배너 -->
+            <div id="need-more-players-hint" class="bg-white/90 border-2 border-dashed border-slate-300 rounded-2xl p-5 text-center space-y-2.5">
+                <div class="text-2xl">👥</div>
+                <div class="text-sm sm:text-base font-extrabold text-slate-800">상단 <span class="text-court">[👥 회원관리]</span> 탭에서 오늘 참석자 4명 이상을 먼저 선택해 주세요</div>
+                <p class="text-xs text-slate-500">(현재 <span id="hint-selected-count" class="font-bold text-court">0</span>명 선택됨 · 최소 4명 필요)</p>
+                <div>
+                    <button type="button" onclick="switchTab('members')" class="inline-flex items-center gap-1.5 bg-court hover:bg-court-dark text-white text-xs sm:text-sm font-black px-4 py-2.5 rounded-xl shadow-xs transition btn-press">
+                        <span>👥 회원관리에서 출석 체크하기 →</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 2단계: 경기 설정 (4명 이상 선택 시 자동 표시) -->
+            <section id="step2-match-settings" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-5 space-y-4">
                 <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-1.5">
                     <span class="bg-court text-white text-xs font-bold px-2 py-0.5 rounded-md">2단계</span>
                     경기 설정
@@ -201,24 +236,24 @@
                     <label class="block text-sm font-bold text-slate-700 mb-2">조 편성 방식</label>
                     <div class="space-y-2.5">
                         <label class="cursor-pointer block">
-                            <input type="radio" name="matchMode" value="separate" checked class="peer sr-only">
+                            <input type="radio" name="matchMode" value="arrival" checked class="peer sr-only">
                             <div class="p-3.5 rounded-xl border-2 border-slate-200 peer-checked:border-court peer-checked:bg-blue-50/70 transition">
-                                <div class="font-extrabold text-base text-slate-900">🔵🟡 같은 조(A/B) 우선 배정 + 연속 휴식 방지</div>
-                                <p class="text-xs text-slate-600 mt-1">같은 조끼리 우선 편성하고, 직전 라운드 휴식자 및 뒤늦게 합류한 늦참자를 우선 배정합니다.</p>
+                                <div class="font-extrabold text-base text-slate-900">⏱️ 1R 도착순 배정 → 2R부터 같은 조(A/B) 우선 배정</div>
+                                <p class="text-xs text-slate-600 mt-1">1라운드는 도착(터치) 순번대로 배정하고, 2라운드부터는 같은 조(A/B)끼리 우선 편성합니다.</p>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer block">
+                            <input type="radio" name="matchMode" value="separate" class="peer sr-only">
+                            <div class="p-3.5 rounded-xl border-2 border-slate-200 peer-checked:border-court peer-checked:bg-blue-50/70 transition">
+                                <div class="font-extrabold text-base text-slate-900">🔵🟡 처음부터 같은 조(A/B) 우선 배정</div>
+                                <p class="text-xs text-slate-600 mt-1">1라운드부터 A조끼리, B조끼리 우선 편성하고 연속 휴식을 방지합니다.</p>
                             </div>
                         </label>
                         <label class="cursor-pointer block">
                             <input type="radio" name="matchMode" value="mixed" class="peer sr-only">
                             <div class="p-3.5 rounded-xl border-2 border-slate-200 peer-checked:border-court peer-checked:bg-blue-50/70 transition">
                                 <div class="font-extrabold text-base text-slate-900">🤝 A/B 구분 없이 전체 랜덤 혼합</div>
-                                <p class="text-xs text-slate-600 mt-1">A조와 B조 구분 없이 해당 라운드 참석자를 고르게 섞어 파트너 중복과 휴식을 최소화합니다.</p>
-                            </div>
-                        </label>
-                        <label class="cursor-pointer block">
-                            <input type="radio" name="matchMode" value="arrival" class="peer sr-only">
-                            <div class="p-3.5 rounded-xl border-2 border-slate-200 peer-checked:border-court peer-checked:bg-blue-50/70 transition">
-                                <div class="font-extrabold text-base text-slate-900">⏱️ 1R 도착순 배정 → 2R부터 같은 조(A/B) 우선</div>
-                                <p class="text-xs text-slate-600 mt-1">1라운드는 도착(터치) 순번(1번, 2번...)대로 먼저 편성하고, 2라운드부터는 휴식자를 우선으로 같은 조(A/B)끼리 나누어 배정합니다.</p>
+                                <p class="text-xs text-slate-600 mt-1">A조와 B조 구분 없이 전체 참석자를 고르게 섞어 파트너 중복과 휴식을 최소화합니다.</p>
                             </div>
                         </label>
                     </div>
@@ -251,7 +286,7 @@
                         </div>
                     </div>
 
-                    <!-- 경기이사 확인용 개인별 배정 게임 수 요약표 (카톡/이미지에는 미포함) -->
+                    <!-- 경기이사 확인용 개인별 배정 게임 수 요약표 -->
                     <div class="bg-slate-50 rounded-xl p-3 mb-4 border border-slate-200">
                         <div class="text-xs font-extrabold text-slate-600 mb-2">📊 경기이사 확인용: 개인별 배정 게임 수 (공유 시 미포함)</div>
                         <div id="player-stats-list" class="flex flex-wrap gap-1.5">
@@ -298,7 +333,7 @@
 
             <!-- 새 회원 개별 등록 -->
             <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-5">
-                <h2 class="text-lg font-extrabold text-slate-900 mb-3">➕ 새 회원 개별 등록</h2>
+                <h2 class="text-lg font-extrabold text-slate-900 mb-3">➕ 정회원 개별 등록</h2>
                 <div class="flex gap-2">
                     <input type="text" id="new-member-name" placeholder="성함 입력 (예: 김영희)" class="flex-1 text-base border-2 border-slate-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-court" onkeydown="if(event.key==='Enter') addSingleMember()">
                     <select id="new-member-tier" class="text-base font-bold border-2 border-slate-200 rounded-xl px-3 py-2.5 bg-white focus:outline-none focus:border-court">
@@ -311,25 +346,55 @@
                 </div>
             </section>
 
-            <!-- 명단 한 번에 붙여넣기 (일괄 등록) -->
+            <!-- 명단 한 번에 붙여넣기 (일괄 등록 / 골라서 등록·제외) -->
             <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-5">
-                <h2 class="text-lg font-extrabold text-slate-900 mb-1">📋 명단 한 번에 붙여넣기 (일괄 등록)</h2>
+                <h2 class="text-lg font-extrabold text-slate-900 mb-1">📋 명단 한 번에 붙여넣기 (골라서 등록·제외)</h2>
                 <p class="text-xs text-slate-500 mb-2.5">
-                    예시: <code class="bg-slate-100 px-1.5 py-0.5 rounded font-bold text-slate-700">김영희(A), 박순자(A), 이정숙(B)</code> 형태로 여러 명을 한 번에 등록하거나 백업 명단을 복원할 수 있습니다.
+                    예시: <code class="bg-slate-100 px-1.5 py-0.5 rounded font-bold text-slate-700">홍진경(A), 이명숙(B)</code> 형태로 붙여넣은 뒤 원하는 사람만 골라 등록하거나 명단에서 뺄 수 있습니다.
                 </p>
                 <textarea id="bulk-member-input" rows="3" placeholder="여기에 명단을 붙여넣으세요..." class="w-full text-sm border-2 border-slate-200 rounded-xl p-3 focus:outline-none focus:border-court mb-2.5"></textarea>
-                <button type="button" onclick="bulkImportMembers()" class="w-full bg-blue-50 hover:bg-blue-100 text-court border border-court/30 font-extrabold text-sm py-3 rounded-xl transition btn-press">
-                    일괄 등록하기
-                </button>
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" onclick="previewBulkMembers()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-sm py-3 rounded-xl transition btn-press">
+                        🔍 미리보기 (골라서 선택)
+                    </button>
+                    <button type="button" onclick="bulkImportMembers()" class="w-full bg-blue-50 hover:bg-blue-100 text-court border border-court/30 font-extrabold text-sm py-3 rounded-xl transition btn-press">
+                        전체 일괄 등록
+                    </button>
+                </div>
+
+                <!-- 미리보기 부분 선택 박스 -->
+                <div id="bulk-preview-box" class="hidden mt-3 pt-3 border-t border-slate-200 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-slate-700">인식된 명단 (<span id="bulk-preview-count">0</span>명 선택됨 · 터치해 선택/해제)</span>
+                        <div class="flex gap-1.5">
+                            <button type="button" onclick="toggleAllBulkPreview(true)" class="text-[11px] font-bold bg-slate-100 px-2 py-1 rounded">전체선택</button>
+                            <button type="button" onclick="toggleAllBulkPreview(false)" class="text-[11px] font-bold bg-slate-100 px-2 py-1 rounded">전체해제</button>
+                        </div>
+                    </div>
+                    <div id="bulk-preview-chips" class="flex flex-wrap gap-1.5 max-h-48 overflow-y-auto">
+                        <!-- 동적 렌더링 -->
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 pt-1">
+                        <button type="button" onclick="applyBulkPreviewImport()" class="bg-court hover:bg-court-dark text-white text-xs font-black py-2.5 rounded-xl transition btn-press">
+                            ✅ 선택한 인원 등록
+                        </button>
+                        <button type="button" onclick="applyBulkPreviewRemove()" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-black py-2.5 rounded-xl transition btn-press">
+                            🗑️ 선택한 인원 삭제
+                        </button>
+                    </div>
+                </div>
             </section>
 
             <!-- 등록된 전체 회원 명단 -->
             <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-5">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                    <h2 class="text-lg font-extrabold text-slate-900"><span id="member-list-club-label">하남여성회</span> 회원 명단</h2>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                    <div>
+                        <h2 class="text-lg font-extrabold text-slate-900"><span id="member-list-club-label">하남여성회</span> 회원 명단</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">회원 이름을 터치해 출석 체크 후 대진표 짜기로 바로 보낼 수 있습니다</p>
+                    </div>
                     <div class="flex flex-wrap gap-1.5">
                         <button type="button" onclick="loadSampleMembers()" class="text-xs font-bold bg-blue-50 hover:bg-blue-100 text-court border border-court/30 px-3 py-1.5 rounded-lg transition btn-press">
-                            🔄 기본 명단 27명 복원
+                            🔄 기본 명단 27명 초기화
                         </button>
                         <button type="button" onclick="exportMemberList()" class="text-xs font-bold bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 px-3 py-1.5 rounded-lg transition btn-press">
                             📤 명단 복사
@@ -338,6 +403,17 @@
                             전체 비우기
                         </button>
                     </div>
+                </div>
+
+                <!-- 회원관리에서 선택한 인원 대진표 짜기로 즉시 보내기 바 -->
+                <div class="bg-blue-50/90 border border-blue-200 rounded-xl p-2.5 mb-3 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="toggleAllAttendance(true)" class="text-xs font-bold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 px-2.5 py-1.5 rounded-lg transition btn-press">전체선택</button>
+                        <button type="button" onclick="toggleAllAttendance(false)" class="text-xs font-bold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 px-2.5 py-1.5 rounded-lg transition btn-press">선택해제</button>
+                    </div>
+                    <button type="button" onclick="sendSelectedMembersToMatch()" class="bg-court hover:bg-court-dark text-white text-xs sm:text-sm font-black px-3.5 py-2 rounded-xl shadow-xs transition btn-press flex items-center gap-1">
+                        <span>🎾 선택한 <span id="manage-selected-count">0</span>명 대진표 짜기로 →</span>
+                    </button>
                 </div>
 
                 <!-- 전체 비우기 2단계 확인 바 -->
@@ -401,7 +477,7 @@
         <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200">
             <h3 class="text-lg font-black text-slate-900 mb-1">➕ 새 클럽 추가</h3>
             <p class="text-xs text-slate-500 mb-3">추가된 클럽은 별도의 회원 명단과 대진표 제목으로 관리됩니다.</p>
-            <input type="text" id="new-club-name-input" placeholder="예: 하남 아침반, 주말 번개팀" class="w-full text-base font-bold border-2 border-slate-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-court mb-4" onkeydown="if(event.key==='Enter') executeAddClub()">
+            <input type="text" id="new-club-name-input" placeholder="예: 아침반, 주말 번개팀" class="w-full text-base font-bold border-2 border-slate-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-court mb-4" onkeydown="if(event.key==='Enter') executeAddClub()">
             <div class="grid grid-cols-2 gap-2">
                 <button type="button" onclick="closeAddClubModal()" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">취소</button>
                 <button type="button" onclick="executeAddClub()" class="py-2.5 rounded-xl bg-court hover:bg-court-dark text-white font-black text-sm">추가하기</button>
@@ -412,7 +488,7 @@
     <!-- 이미지 생성용 숨김 캔버스 -->
     <canvas id="schedule-canvas" class="hidden"></canvas>
 
-    <!-- 토스트 알림 (alert 대체) -->
+    <!-- 토스트 알림 -->
     <div id="toast" class="fixed top-28 left-1/2 -translate-x-1/2 bg-slate-900/95 text-white text-sm sm:text-base font-bold px-5 py-3 rounded-2xl shadow-xl z-50 transition-all duration-300 opacity-0 pointer-events-none text-center max-w-[90vw]">
         알림 메시지
     </div>
@@ -422,9 +498,9 @@
 
     <script>
         // ==========================================
-        // 1. 하남여성회 기본 명단 (27명: A조 13명, B조 14명)
+        // 1. 하남여성회 기본 명단 (27명: A조 13명, B조 14명) 및 초기 상태
         // ==========================================
-        const MULTI_CLUB_STORAGE_KEY = 'hanam_tennis_bracket_final_27_v3';
+        const MULTI_CLUB_STORAGE_KEY = 'hanam_tennis_bracket_real_27_v5';
 
         const DEFAULT_MEMBERS = [
             { name: '홍진경', group: 'A' },
@@ -466,13 +542,16 @@
         };
 
         let members = [];
-        let selectedOrder = [];
+        let todayGuests = [];
+        let checkedAttendees = [];
+        let arrivalOrderList = [];
         let attendanceScheduleMap = {};
         let isLateEarlyPanelOpen = false;
 
         let currentSchedule = [];
         let swapSelection = null;
         let lockedRoundsSet = new Set();
+        let bulkPreviewItems = [];
 
         function getActiveClub() {
             let club = appState.clubs.find(c => c.id === appState.activeClubId);
@@ -528,18 +607,23 @@
                 appState.clubs = JSON.parse(JSON.stringify(DEFAULT_CLUBS));
             }
 
-            syncActiveClubToWorkingState(true);
+            syncActiveClubToWorkingState(false);
             renderAll();
         }
 
-        function syncActiveClubToWorkingState(selectAllByDefault = true) {
+        function syncActiveClubToWorkingState(selectAllByDefault = false) {
             const club = getActiveClub();
+            if (club && (!Array.isArray(club.members) || club.members.length === 0) && club.id === 'club_hanam') {
+                club.members = JSON.parse(JSON.stringify(DEFAULT_MEMBERS));
+            }
             members = club ? club.members : [];
-            selectedOrder = [];
+            todayGuests = [];
+            checkedAttendees = [];
+            arrivalOrderList = [];
             attendanceScheduleMap = {};
             if (selectAllByDefault) {
                 members.forEach(m => {
-                    selectedOrder.push(m.name);
+                    checkedAttendees.push(m.name);
                     attendanceScheduleMap[m.name] = { startRound: 1, endRound: 99 };
                 });
             }
@@ -567,7 +651,7 @@
             if (appState.activeClubId === clubId) return;
             appState.activeClubId = clubId;
             saveMembers(false);
-            syncActiveClubToWorkingState(true);
+            syncActiveClubToWorkingState(false);
             renderAll();
             const club = getActiveClub();
             if (club) showToast(`🎾 [${club.name}] 클럽으로 전환되었습니다.`);
@@ -600,7 +684,7 @@
             appState.clubs.push({ id: newId, name, members: [] });
             appState.activeClubId = newId;
             saveMembers(false);
-            syncActiveClubToWorkingState(true);
+            syncActiveClubToWorkingState(false);
             closeAddClubModal();
             renderAll();
             showToast(`✅ [${name}] 클럽이 추가되었습니다!`);
@@ -642,21 +726,18 @@
             appState.clubs = appState.clubs.filter(c => c.id !== appState.activeClubId);
             appState.activeClubId = appState.clubs[0].id;
             saveMembers(false);
-            syncActiveClubToWorkingState(true);
+            syncActiveClubToWorkingState(false);
             renderAll();
             showToast(`🗑️ [${deletedClub.name}] 클럽이 삭제되었습니다.`);
         }
 
         function loadSampleMembers() {
             members = JSON.parse(JSON.stringify(DEFAULT_MEMBERS));
-            selectedOrder = [];
+            checkedAttendees = [];
+            arrivalOrderList = [];
             attendanceScheduleMap = {};
-            members.forEach(m => {
-                selectedOrder.push(m.name);
-                attendanceScheduleMap[m.name] = { startRound: 1, endRound: 99 };
-            });
             saveMembers(true);
-            showToast('✅ 하남여성회 기본 명단 27명(A조 13명, B조 14명)을 복원했습니다.');
+            showToast('✅ 하남여성회 기본 명단 27명(A조 13명, B조 14명)을 불러왔습니다.');
         }
 
         // ==========================================
@@ -716,9 +797,119 @@
             renderMemberManageList();
         }
 
+        function sendSelectedMembersToMatch() {
+            if (checkedAttendees.length === 0) {
+                showToast('먼저 대진표에 넣을 참석자를 1명 이상 체크해 주세요.');
+                return;
+            }
+            switchTab('match');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast(`✅ 체크한 ${checkedAttendees.length}명을 대진표 짜기로 가져왔습니다! 도착 순서대로 터치해 순번을 매겨주세요.`);
+        }
+
+        function toggleMemberInManage(name) {
+            const idx = checkedAttendees.indexOf(name);
+            if (idx !== -1) {
+                checkedAttendees.splice(idx, 1);
+                arrivalOrderList = arrivalOrderList.filter(n => n !== name);
+                delete attendanceScheduleMap[name];
+            } else {
+                checkedAttendees.push(name);
+                if (!attendanceScheduleMap[name]) {
+                    attendanceScheduleMap[name] = { startRound: 1, endRound: 99 };
+                }
+            }
+            renderAttendanceGrid();
+            renderLateEarlyPanel();
+            renderMemberManageList();
+        }
+
         // ==========================================
-        // 3. 출석 체크 및 늦참·조퇴 설정 로직
+        // 3. 출석 체크 · 게스트 관리 · 늦참/조퇴 로직
         // ==========================================
+        function getAllRosterPool() {
+            return [
+                ...members.map(m => ({ ...m, isGuest: false })),
+                ...todayGuests.map(g => ({ ...g, isGuest: true }))
+            ];
+        }
+
+        function addTodayGuest() {
+            const nameInput = document.getElementById('quick-guest-name');
+            const groupSelect = document.getElementById('quick-guest-group');
+            const name = nameInput.value.trim();
+            if (!name) {
+                showToast('게스트 성함을 입력해 주세요.');
+                return;
+            }
+            if (members.some(m => m.name === name) || todayGuests.some(g => g.name === name)) {
+                showToast('이미 명단 또는 오늘 게스트에 등록된 이름입니다.');
+                return;
+            }
+            todayGuests.push({ name, group: groupSelect.value });
+            checkedAttendees.push(name);
+            arrivalOrderList.push(name);
+            attendanceScheduleMap[name] = { startRound: 1, endRound: 99 };
+            nameInput.value = '';
+            renderAttendanceGrid();
+            renderLateEarlyPanel();
+            showToast(`🎟️ 게스트 [${name} (${groupSelect.value}조급)]님이 ${arrivalOrderList.length}번 순번으로 추가되었습니다.`);
+        }
+
+        function removeTodayGuest(name) {
+            todayGuests = todayGuests.filter(g => g.name !== name);
+            checkedAttendees = checkedAttendees.filter(n => n !== name);
+            arrivalOrderList = arrivalOrderList.filter(n => n !== name);
+            delete attendanceScheduleMap[name];
+            renderAttendanceGrid();
+            renderLateEarlyPanel();
+            showToast(`게스트 [${name}]님이 제외되었습니다.`);
+        }
+
+        function renderTodayGuestsChips() {
+            const box = document.getElementById('today-guests-chips');
+            if (!box) return;
+            if (todayGuests.length === 0) {
+                box.classList.add('hidden');
+                box.innerHTML = '';
+                return;
+            }
+            box.classList.remove('hidden');
+            const orderIndexMap = new Map();
+            arrivalOrderList.forEach((n, idx) => orderIndexMap.set(n, idx + 1));
+
+            box.innerHTML = todayGuests.map(g => {
+                const rank = orderIndexMap.get(g.name);
+                const hasRank = rank !== undefined;
+                return `
+                    <span class="inline-flex items-center gap-1 bg-white border ${hasRank ? 'border-emerald-500 text-emerald-950' : 'border-slate-300 text-slate-600'} rounded-full px-2.5 py-1 text-xs font-extrabold shadow-2xs">
+                        <button type="button" onclick="toggleArrivalOrder('${g.name}')" class="inline-flex items-center gap-1">
+                            ${hasRank ? `<span class="bg-emerald-600 text-white text-[10px] px-1.5 rounded-full">${rank}</span>` : `<span class="bg-slate-200 text-slate-600 text-[10px] px-1.5 rounded-full">대기</span>`}
+                            <span>${g.name}</span>
+                            <span class="text-[10px] text-emerald-700">[게스트·${g.group}]</span>
+                        </button>
+                        <button type="button" onclick="removeTodayGuest('${g.name}')" class="ml-0.5 text-rose-500 hover:text-rose-700 font-black px-1">✕</button>
+                    </span>
+                `;
+            }).join('');
+        }
+
+        function toggleArrivalOrder(name) {
+            const existingIdx = arrivalOrderList.indexOf(name);
+            if (existingIdx !== -1) {
+                arrivalOrderList.splice(existingIdx, 1);
+            } else {
+                arrivalOrderList.push(name);
+            }
+            renderAttendanceGrid();
+        }
+
+        function resetArrivalOrder() {
+            arrivalOrderList = [];
+            renderAttendanceGrid();
+            showToast('도착 순번을 모두 초기화했습니다. 도착한 순서대로 다시 터치해 주세요.');
+        }
+
         function getPlayerTimeTag(name) {
             const totalRounds = parseInt(document.getElementById('round-count')?.value || '3', 10);
             const info = attendanceScheduleMap[name] || { startRound: 1, endRound: 99 };
@@ -734,90 +925,108 @@
             const grid = document.getElementById('attendance-grid');
             grid.innerHTML = '';
 
-            const validNames = new Set(members.map(m => m.name));
-            selectedOrder = selectedOrder.filter(n => {
-                if (!validNames.has(n)) {
+            const allPool = getAllRosterPool();
+            const poolMap = new Map(allPool.map(m => [m.name, m]));
+            checkedAttendees = checkedAttendees.filter(n => {
+                if (!poolMap.has(n)) {
                     delete attendanceScheduleMap[n];
                     return false;
                 }
                 return true;
             });
-
-            const orderIndexMap = new Map();
-            selectedOrder.forEach((n, idx) => orderIndexMap.set(n, idx + 1));
+            arrivalOrderList = arrivalOrderList.filter(n => checkedAttendees.includes(n));
 
             let countA = 0;
             let countB = 0;
-            members.forEach(m => {
-                if (orderIndexMap.has(m.name)) {
+            let countGuest = 0;
+            checkedAttendees.forEach(name => {
+                const m = poolMap.get(name);
+                if (m) {
+                    if (m.isGuest) countGuest++;
                     if (m.group === 'A') countA++;
                     else countB++;
                 }
             });
 
-            document.getElementById('count-total').textContent = selectedOrder.length;
+            document.getElementById('count-total').textContent = checkedAttendees.length;
             document.getElementById('count-group-a').textContent = countA;
             document.getElementById('count-group-b').textContent = countB;
+            const guestEl = document.getElementById('count-guest');
+            if (guestEl) guestEl.textContent = countGuest;
 
-            if (members.length === 0) {
-                grid.innerHTML = '<div class="col-span-full text-center py-6 text-sm text-slate-500 font-medium">상단 [👥 회원관리] 탭에서 회원을 먼저 등록해 주세요.</div>';
+            const hasEnoughPlayers = checkedAttendees.length >= 4;
+            const step2El = document.getElementById('step2-match-settings');
+            const hintEl = document.getElementById('need-more-players-hint');
+            const hintCountEl = document.getElementById('hint-selected-count');
+            if (step2El) step2El.classList.toggle('hidden', !hasEnoughPlayers);
+            if (hintEl) hintEl.classList.toggle('hidden', hasEnoughPlayers);
+            if (hintCountEl) hintCountEl.textContent = checkedAttendees.length;
+
+            renderTodayGuestsChips();
+
+            const orderIndexMap = new Map();
+            arrivalOrderList.forEach((n, idx) => orderIndexMap.set(n, idx + 1));
+
+            const checkedRegularMembers = checkedAttendees
+                .map(name => poolMap.get(name))
+                .filter(item => item && !item.isGuest)
+                .sort((a, b) => {
+                    const ra = orderIndexMap.get(a.name) ?? 9999;
+                    const rb = orderIndexMap.get(b.name) ?? 9999;
+                    return ra - rb;
+                });
+
+            if (checkedRegularMembers.length === 0) {
+                grid.innerHTML = '<div class="w-full text-center py-4 bg-slate-50 rounded-xl border border-slate-200/80 text-xs sm:text-sm text-slate-500 font-bold">아직 체크된 참석자가 없습니다. 위 [+ 참석자 수정]을 눌러 오늘 참석자를 체크해 주세요.</div>';
                 return;
             }
 
-            members.forEach(m => {
-                const arrivalRank = orderIndexMap.get(m.name);
-                const isSelected = arrivalRank !== undefined;
+            checkedRegularMembers.forEach(m => {
                 const isA = m.group === 'A';
-                const timeTag = isSelected ? getPlayerTimeTag(m.name) : '';
+                const rank = orderIndexMap.get(m.name);
+                const hasRank = rank !== undefined;
+                const timeTag = getPlayerTimeTag(m.name);
 
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = `relative py-2.5 px-1.5 rounded-xl border-2 text-center transition btn-press ${
-                    isSelected
-                        ? (timeTag ? 'bg-amber-50/70 border-amber-500 text-slate-900 shadow-2xs' : 'bg-blue-50 border-court text-court-dark shadow-2xs')
+                const chip = document.createElement('button');
+                chip.type = 'button';
+                chip.title = hasRank ? '터치하면 도착 순번이 해제됩니다' : '터치하면 도착 순번이 부여됩니다';
+                chip.className = `inline-flex items-center gap-1.5 py-2 px-3 rounded-xl border-2 text-left transition btn-press ${
+                    hasRank
+                        ? 'bg-blue-50/90 border-court text-court-dark shadow-2xs'
                         : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
                 }`;
-                btn.innerHTML = `
-                    ${isSelected ? `<span class="absolute top-1 left-1.5 text-[10px] font-black px-1.5 py-0.2 rounded-full ${timeTag ? 'bg-amber-500 text-white' : 'bg-court text-white'} leading-tight">${arrivalRank}</span>` : ''}
-                    ${isSelected ? `<span class="absolute top-1 right-1.5 text-[11px] font-black ${timeTag ? 'text-amber-600' : 'text-court'}">✓</span>` : ''}
-                    <div class="text-base font-extrabold leading-tight mt-0.5">${m.name}</div>
-                    <div class="text-[11px] font-bold mt-0.5 ${isA ? 'text-sky-600' : 'text-amber-600'}">${m.group}조</div>
-                    ${timeTag ? `<div class="mt-1 inline-block bg-amber-500 text-white text-[10px] font-black px-1.5 py-0.5 rounded-md leading-none">${timeTag}</div>` : ''}
-                `;
-                btn.onclick = () => {
-                    const existingIdx = selectedOrder.indexOf(m.name);
-                    if (existingIdx !== -1) {
-                        selectedOrder.splice(existingIdx, 1);
-                        delete attendanceScheduleMap[m.name];
-                    } else {
-                        selectedOrder.push(m.name);
-                        if (!attendanceScheduleMap[m.name]) {
-                            attendanceScheduleMap[m.name] = { startRound: 1, endRound: 99 };
-                        }
+                chip.innerHTML = `
+                    ${hasRank
+                        ? `<span class="text-xs font-black px-1.5 py-0.5 rounded-full bg-court text-white leading-none">${rank}번</span>`
+                        : `<span class="text-[11px] font-bold px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-400 leading-none">대기</span>`
                     }
-                    renderAttendanceGrid();
-                    renderLateEarlyPanel();
-                };
-                grid.appendChild(btn);
+                    <span class="text-sm sm:text-base font-extrabold">${m.name}</span>
+                    <span class="text-[11px] font-bold ${isA ? 'text-sky-600' : 'text-amber-600'}">${m.group}</span>
+                    ${timeTag ? `<span class="bg-amber-500 text-white text-[10px] font-black px-1.5 py-0.5 rounded-md leading-none">${timeTag}</span>` : ''}
+                `;
+                chip.onclick = () => toggleArrivalOrder(m.name);
+                grid.appendChild(chip);
             });
         }
 
         function toggleAllAttendance(selectAllFlag) {
             if (selectAllFlag) {
-                members.forEach(m => {
-                    if (!selectedOrder.includes(m.name)) {
-                        selectedOrder.push(m.name);
+                getAllRosterPool().forEach(m => {
+                    if (!checkedAttendees.includes(m.name)) {
+                        checkedAttendees.push(m.name);
                     }
                     if (!attendanceScheduleMap[m.name]) {
                         attendanceScheduleMap[m.name] = { startRound: 1, endRound: 99 };
                     }
                 });
             } else {
-                selectedOrder = [];
+                checkedAttendees = [];
+                arrivalOrderList = [];
                 attendanceScheduleMap = {};
             }
             renderAttendanceGrid();
             renderLateEarlyPanel();
+            renderMemberManageList();
         }
 
         function toggleLateEarlyPanel() {
@@ -832,7 +1041,7 @@
         }
 
         function resetAllLateEarly() {
-            selectedOrder.forEach(name => {
+            checkedAttendees.forEach(name => {
                 attendanceScheduleMap[name] = { startRound: 1, endRound: 99 };
             });
             renderAttendanceGrid();
@@ -845,7 +1054,9 @@
             const badge = document.getElementById('late-early-badge');
             const totalRounds = parseInt(document.getElementById('round-count')?.value || '3', 10);
 
-            const attendees = members.filter(m => selectedOrder.includes(m.name));
+            const allPool = getAllRosterPool();
+            const poolMap = new Map(allPool.map(m => [m.name, m]));
+            const attendees = checkedAttendees.map(n => poolMap.get(n)).filter(Boolean);
             let customCount = 0;
             attendees.forEach(m => {
                 const info = attendanceScheduleMap[m.name] || { startRound: 1, endRound: 99 };
@@ -884,7 +1095,10 @@
                 row.innerHTML = `
                     <div class="flex items-center gap-1.5 min-w-[82px]">
                         <span class="text-sm font-extrabold text-slate-900">${m.name}</span>
-                        <span class="text-[11px] font-bold ${m.group === 'A' ? 'text-sky-600' : 'text-amber-600'}">${m.group}</span>
+                        ${m.isGuest
+                            ? `<span class="text-[10px] font-black bg-emerald-100 text-emerald-800 px-1 rounded">게스트(${m.group})</span>`
+                            : `<span class="text-[11px] font-bold ${m.group === 'A' ? 'text-sky-600' : 'text-amber-600'}">${m.group}</span>`
+                        }
                     </div>
                     <div class="flex items-center gap-1.5 flex-1 justify-end">
                         <select onchange="updatePlayerTime('${m.name}', 'start', this.value)" class="text-xs font-bold border border-slate-300 rounded-lg px-2 py-1.5 bg-white">
@@ -921,25 +1135,39 @@
         }
 
         // ==========================================
-        // 4. 회원 관리 로직
+        // 4. 회원 관리 로직 (개별/일괄 미리보기 선택/복사)
         // ==========================================
         function renderMemberManageList() {
             const list = document.getElementById('member-manage-list');
+            const countBadge = document.getElementById('manage-selected-count');
+            if (countBadge) countBadge.textContent = checkedAttendees.length;
+
             list.innerHTML = '';
             if (members.length === 0) {
                 list.innerHTML = '<p class="text-center text-sm text-slate-500 py-6">등록된 회원이 없습니다.</p>';
                 return;
             }
+
+            const checkedSet = new Set(checkedAttendees);
+
             members.forEach((m, idx) => {
                 const isA = m.group === 'A';
+                const isSelected = checkedSet.has(m.name);
+
                 const row = document.createElement('div');
-                row.className = 'py-3 flex items-center justify-between gap-2';
+                row.className = `py-2.5 px-2 -mx-2 rounded-xl flex items-center justify-between gap-2 transition ${isSelected ? 'bg-blue-50/70' : ''}`;
                 row.innerHTML = `
-                    <div class="flex items-center gap-2">
+                    <button type="button" onclick="toggleMemberInManage('${m.name}')" class="flex items-center gap-2.5 flex-1 text-left py-1">
+                        <span class="w-6 h-6 rounded-lg border-2 flex items-center justify-center text-xs font-black shrink-0 transition ${
+                            isSelected
+                                ? 'bg-court border-court text-white'
+                                : 'bg-white border-slate-300 text-transparent'
+                        }">✓</span>
                         <span class="text-base font-extrabold text-slate-900">${m.name}</span>
                         <span class="text-xs font-extrabold px-2 py-0.5 rounded-md ${isA ? 'bg-sky-100 text-sky-700' : 'bg-amber-100 text-amber-800'}">${m.group}조</span>
-                    </div>
-                    <div class="flex items-center gap-1.5">
+                        ${isSelected ? '<span class="text-[11px] font-bold text-court">참석</span>' : ''}
+                    </button>
+                    <div class="flex items-center gap-1.5 shrink-0">
                         <button type="button" onclick="toggleMemberGroup(${idx})" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1.5 rounded-lg transition">조 변경</button>
                         <button type="button" onclick="removeMember(${idx})" class="text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 px-2.5 py-1.5 rounded-lg transition">삭제</button>
                     </div>
@@ -961,8 +1189,6 @@
                 return;
             }
             members.push({ name, group: groupSelect.value });
-            if (!selectedOrder.includes(name)) selectedOrder.push(name);
-            attendanceScheduleMap[name] = { startRound: 1, endRound: 99 };
             nameInput.value = '';
             saveMembers(true);
             showToast(`✅ ${name} (${groupSelect.value}조) 회원님이 등록되었습니다.`);
@@ -976,7 +1202,8 @@
         function removeMember(idx) {
             const targetName = members[idx].name;
             members.splice(idx, 1);
-            selectedOrder = selectedOrder.filter(n => n !== targetName);
+            checkedAttendees = checkedAttendees.filter(n => n !== targetName);
+            arrivalOrderList = arrivalOrderList.filter(n => n !== targetName);
             delete attendanceScheduleMap[targetName];
             saveMembers(true);
             showToast(`${targetName} 회원님이 삭제되었습니다.`);
@@ -992,7 +1219,8 @@
 
         function executeClearAllMembers() {
             members = [];
-            selectedOrder = [];
+            checkedAttendees = [];
+            arrivalOrderList = [];
             attendanceScheduleMap = {};
             document.getElementById('clear-confirm-bar').classList.add('hidden');
             saveMembers(true);
@@ -1008,6 +1236,105 @@
             copyToClipboard(text, '📋 회원 명단이 복사되었습니다! 카톡 나와의 채팅에 저장해 두세요.');
         }
 
+        function parseBulkTokens(raw) {
+            const tokens = raw.split(/[\n,·./]+/).map(s => s.trim()).filter(Boolean);
+            const parsed = [];
+            const seen = new Set();
+            tokens.forEach(tok => {
+                const match = tok.match(/^([가-힣a-zA-Z0-9]+)\s*(?:\(?([ABab])\)?)?$/);
+                if (match && !seen.has(match[1])) {
+                    seen.add(match[1]);
+                    parsed.push({
+                        name: match[1],
+                        group: match[2] ? match[2].toUpperCase() : 'A',
+                        checked: true
+                    });
+                }
+            });
+            return parsed;
+        }
+
+        function previewBulkMembers() {
+            const raw = document.getElementById('bulk-member-input').value.trim();
+            if (!raw) {
+                showToast('붙여넣을 명단을 먼저 입력해 주세요.');
+                return;
+            }
+            bulkPreviewItems = parseBulkTokens(raw);
+            if (bulkPreviewItems.length === 0) {
+                showToast('인식된 이름이 없습니다. 예: 홍진경(A), 이명숙(B)');
+                return;
+            }
+            document.getElementById('bulk-preview-box').classList.remove('hidden');
+            renderBulkPreviewChips();
+        }
+
+        function renderBulkPreviewChips() {
+            const box = document.getElementById('bulk-preview-chips');
+            const countEl = document.getElementById('bulk-preview-count');
+            const checkedCnt = bulkPreviewItems.filter(i => i.checked).length;
+            countEl.textContent = checkedCnt;
+
+            box.innerHTML = bulkPreviewItems.map((item, idx) => `
+                <button type="button" onclick="toggleBulkPreviewItem(${idx})" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border text-xs font-extrabold transition btn-press ${
+                    item.checked
+                        ? 'bg-blue-50 border-court text-slate-900'
+                        : 'bg-slate-100 border-slate-200 text-slate-400 line-through'
+                }">
+                    <span>${item.checked ? '☑' : '☐'}</span>
+                    <span>${item.name}</span>
+                    <span class="${item.group === 'A' ? 'text-sky-600' : 'text-amber-600'}">(${item.group})</span>
+                </button>
+            `).join('');
+        }
+
+        function toggleBulkPreviewItem(idx) {
+            bulkPreviewItems[idx].checked = !bulkPreviewItems[idx].checked;
+            renderBulkPreviewChips();
+        }
+
+        function toggleAllBulkPreview(flag) {
+            bulkPreviewItems.forEach(i => { i.checked = flag; });
+            renderBulkPreviewChips();
+        }
+
+        function applyBulkPreviewImport() {
+            const chosen = bulkPreviewItems.filter(i => i.checked);
+            if (chosen.length === 0) {
+                showToast('등록할 인원을 선택해 주세요.');
+                return;
+            }
+            let addedCount = 0;
+            chosen.forEach(item => {
+                if (!members.some(m => m.name === item.name)) {
+                    members.push({ name: item.name, group: item.group });
+                    addedCount++;
+                }
+            });
+            document.getElementById('bulk-member-input').value = '';
+            document.getElementById('bulk-preview-box').classList.add('hidden');
+            saveMembers(true);
+            showToast(`✅ 선택한 인원 중 ${addedCount}명이 새로 등록되었습니다.`);
+        }
+
+        function applyBulkPreviewRemove() {
+            const chosenNames = new Set(bulkPreviewItems.filter(i => i.checked).map(i => i.name));
+            if (chosenNames.size === 0) {
+                showToast('명단에서 뺄 인원을 선택해 주세요.');
+                return;
+            }
+            const beforeLen = members.length;
+            members = members.filter(m => !chosenNames.has(m.name));
+            checkedAttendees = checkedAttendees.filter(n => !chosenNames.has(n));
+            arrivalOrderList = arrivalOrderList.filter(n => !chosenNames.has(n));
+            chosenNames.forEach(n => delete attendanceScheduleMap[n]);
+            const removedCount = beforeLen - members.length;
+            document.getElementById('bulk-member-input').value = '';
+            document.getElementById('bulk-preview-box').classList.add('hidden');
+            saveMembers(true);
+            showToast(`🗑️ ${removedCount}명이 회원 명단에서 삭제되었습니다.`);
+        }
+
         function bulkImportMembers() {
             const textarea = document.getElementById('bulk-member-input');
             const raw = textarea.value.trim();
@@ -1015,28 +1342,22 @@
                 showToast('붙여넣을 명단을 입력해 주세요.');
                 return;
             }
-            const tokens = raw.split(/[\n,\/]+/).map(s => s.trim()).filter(Boolean);
+            const parsed = parseBulkTokens(raw);
             let addedCount = 0;
-            tokens.forEach(tok => {
-                const match = tok.match(/^([가-힣a-zA-Z0-9]+)\s*(?:\(([ABab])\))?$/);
-                if (match) {
-                    const name = match[1];
-                    const grp = match[2] ? match[2].toUpperCase() : 'A';
-                    if (!members.some(m => m.name === name)) {
-                        members.push({ name, group: grp });
-                        if (!selectedOrder.includes(name)) selectedOrder.push(name);
-                        attendanceScheduleMap[name] = { startRound: 1, endRound: 99 };
-                        addedCount++;
-                    }
+            parsed.forEach(item => {
+                if (!members.some(m => m.name === item.name)) {
+                    members.push({ name: item.name, group: item.group });
+                    addedCount++;
                 }
             });
             textarea.value = '';
+            document.getElementById('bulk-preview-box').classList.add('hidden');
             saveMembers(true);
             showToast(`✅ ${addedCount}명의 회원이 일괄 등록되었습니다.`);
         }
 
         // ==========================================
-        // 5. 공정 대진 생성 알고리즘 (라운드별 개별 유지·고정 / 늦참·조퇴 / 도착순 / 휴식자 교체)
+        // 5. 공정 대진 생성 알고리즘 (1R 도착순 -> 2R부터 같은 조 우선 / 게스트 우선 배정 / 라운드별 고정)
         // ==========================================
         function shuffle(arr) {
             const a = [...arr];
@@ -1049,15 +1370,27 @@
 
         function getMemberGroup(name) {
             const found = members.find(m => m.name === name);
-            return found ? found.group : 'A';
+            if (found) return found.group;
+            const guest = todayGuests.find(g => g.name === name);
+            return guest ? guest.group : 'A';
+        }
+
+        function isGuestPlayer(name) {
+            return todayGuests.some(g => g.name === name);
         }
 
         function generateSchedule(keepLockedRounds = false) {
-            const memberMap = new Map(members.map(m => [m.name, m]));
-            const attendees = selectedOrder
-                .map((name, idx) => {
+            const allPool = getAllRosterPool();
+            const memberMap = new Map(allPool.map(m => [m.name, m]));
+            const orderMap = new Map();
+            arrivalOrderList.forEach((n, idx) => orderMap.set(n, idx));
+
+            const attendees = checkedAttendees
+                .map((name, fallbackIdx) => {
                     const m = memberMap.get(name);
-                    return m ? { ...m, arrivalOrder: idx } : null;
+                    if (!m) return null;
+                    const rank = orderMap.has(name) ? orderMap.get(name) : (1000 + fallbackIdx);
+                    return { ...m, arrivalOrder: rank };
                 })
                 .filter(Boolean);
 
@@ -1149,7 +1482,13 @@
                         const aRestedPrev = (lastRestRound[a.name] === r - 1) ? 0 : 1;
                         const bRestedPrev = (lastRestRound[b.name] === r - 1) ? 0 : 1;
                         if (aRestedPrev !== bRestedPrev) return aRestedPrev - bRestedPrev;
+                        const aGuestBoost = a.isGuest ? 0 : 1;
+                        const bGuestBoost = b.isGuest ? 0 : 1;
+                        if (aGuestBoost !== bGuestBoost && playCount[a.name] <= playCount[b.name]) {
+                            return aGuestBoost - bGuestBoost;
+                        }
                         if (playCount[a.name] !== playCount[b.name]) return playCount[a.name] - playCount[b.name];
+                        if (aGuestBoost !== bGuestBoost) return aGuestBoost - bGuestBoost;
                         if (mode === 'arrival') return a.arrivalOrder - b.arrivalOrder;
                         return 0;
                     });
@@ -1241,6 +1580,9 @@
 
         function renderGroupBadge(name) {
             const grp = getMemberGroup(name);
+            if (isGuestPlayer(name)) {
+                return `<span class="inline-flex items-center justify-center text-[10px] font-black px-1 py-0.2 rounded border bg-emerald-100 text-emerald-800 border-emerald-300 ml-0.5 leading-none">게스트·${grp}</span>`;
+            }
             const cls = grp === 'A'
                 ? 'bg-sky-100 text-sky-700 border-sky-200'
                 : 'bg-amber-100 text-amber-800 border-amber-200';
@@ -1249,7 +1591,7 @@
 
         function renderScheduleResult(attendeeNames) {
             const counts = {};
-            const allPresentSet = new Set(attendeeNames || members.filter(m => selectedOrder.includes(m.name)).map(m => m.name));
+            const allPresentSet = new Set(attendeeNames || getAllRosterPool().filter(m => checkedAttendees.includes(m.name)).map(m => m.name));
             allPresentSet.forEach(n => counts[n] = 0);
 
             currentSchedule.forEach(rd => {
@@ -1399,7 +1741,7 @@
         }
 
         function getSummaryNamesFromSchedule() {
-            const names = new Set(selectedOrder);
+            const names = new Set(checkedAttendees);
             currentSchedule.forEach(rd => {
                 rd.courts.forEach(ct => {
                     [...ct.team1, ...ct.team2].forEach(n => names.add(n));
@@ -1410,7 +1752,7 @@
         }
 
         // ==========================================
-        // 6. 카카오톡 공유용 복사 (A/B 표기 및 게임 수 요약표 제외)
+        // 6. 카카오톡 공유용 복사 (게스트 표기는 포함, A/B 등급 표기는 제외)
         // ==========================================
         function copyForKakao() {
             if (!currentSchedule || currentSchedule.length === 0) {
@@ -1424,15 +1766,17 @@
             const dateStr = `${today.getMonth() + 1}월 ${today.getDate()}일`;
             const lines = [`🎾 [${clubName} 테니스 대진표] (${dateStr})`, ''];
 
+            const fmtName = (n) => isGuestPlayer(n) ? `${n}(게스트)` : n;
+
             currentSchedule.forEach(rd => {
                 if (rd.courts.length === 0) return;
                 const joinNote = rd.newlyJoined && rd.newlyJoined.length > 0 ? ` (${rd.newlyJoined.join(', ')} 합류)` : '';
                 lines.push(`■ ${rd.roundNum}라운드${joinNote}`);
                 rd.courts.forEach(ct => {
-                    lines.push(`  ${ct.courtNum}코트 : ${ct.team1[0]}·${ct.team1[1]}  vs  ${ct.team2[0]}·${ct.team2[1]}`);
+                    lines.push(`  ${ct.courtNum}코트 : ${fmtName(ct.team1[0])}·${fmtName(ct.team1[1])}  vs  ${fmtName(ct.team2[0])}·${fmtName(ct.team2[1])}`);
                 });
                 if (rd.resting.length > 0) {
-                    lines.push(`  (휴식: ${rd.resting.join(', ')})`);
+                    lines.push(`  (휴식: ${rd.resting.map(fmtName).join(', ')})`);
                 }
                 lines.push('');
             });
@@ -1516,6 +1860,7 @@
             latestScheduleFilename = `${clubName}_대진표_${now.getMonth() + 1}월${now.getDate()}일.png`;
 
             const validRounds = currentSchedule.filter(rd => rd.courts.length > 0);
+            const fmtCanvasName = (n) => isGuestPlayer(n) ? `${n}(게)` : n;
 
             const headerH = 148;
             const topPad = 26;
@@ -1646,10 +1991,10 @@
                     const team1CenterX = (matchAreaLeft + (matchCenterX - 32)) / 2;
                     ctx.fillStyle = '#0F172A';
                     ctx.font = '900 28px "Noto Sans KR", sans-serif';
-                    ctx.fillText(`${ct.team1[0]} · ${ct.team1[1]}`, team1CenterX, rowCenterY);
+                    ctx.fillText(`${fmtCanvasName(ct.team1[0])} · ${fmtCanvasName(ct.team1[1])}`, team1CenterX, rowCenterY);
 
                     const team2CenterX = ((matchCenterX + 32) + matchAreaRight) / 2;
-                    ctx.fillText(`${ct.team2[0]} · ${ct.team2[1]}`, team2CenterX, rowCenterY);
+                    ctx.fillText(`${fmtCanvasName(ct.team2[0])} · ${fmtCanvasName(ct.team2[1])}`, team2CenterX, rowCenterY);
 
                     rowY += courtRowH + courtGap;
                 });
@@ -1665,7 +2010,7 @@
                     ctx.fillStyle = '#92400E';
                     ctx.textAlign = 'left';
                     ctx.font = '800 22px "Noto Sans KR", sans-serif';
-                    ctx.fillText(`☕ 휴식 :  ${rd.resting.join(', ')}`, innerX + 18, rowY + restRowH / 2 + 1);
+                    ctx.fillText(`☕ 휴식 :  ${rd.resting.map(fmtCanvasName).join(', ')}`, innerX + 18, rowY + restRowH / 2 + 1);
                 }
 
                 curY += cardH + roundGap;
