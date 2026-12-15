@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>index.html</title>
+    <title>하남여성회 경기이사 전용 테니스 대진표 생성기</title>
     <!-- Tailwind CSS 로드 -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Noto Sans KR & Inter -->
@@ -95,7 +95,7 @@
                             <span class="bg-court text-white text-xs font-bold px-2 py-0.5 rounded-md">1단계</span>
                             오늘 참석자 선택
                         </h2>
-                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">오늘 코트에 나오시는 회원님 이름을 터치하세요</p>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">코트에 오신 순서대로 터치하면 1번, 2번... 도착 순번이 붙습니다</p>
                     </div>
                     <div class="flex gap-1.5">
                         <button type="button" onclick="toggleAllAttendance(true)" class="text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg transition btn-press">전체선택</button>
@@ -172,6 +172,7 @@
                     <div>
                         <label class="block text-sm font-bold text-slate-700 mb-1.5">총 라운드 수</label>
                         <select id="round-count" onchange="onRoundCountChange()" class="w-full text-base font-bold border-2 border-slate-200 rounded-xl px-3 py-2.5 bg-white focus:outline-none focus:border-court">
+                            <option value="1">1라운드</option>
                             <option value="2">2라운드</option>
                             <option value="3" selected>3라운드</option>
                             <option value="4">4라운드</option>
@@ -197,6 +198,13 @@
                             <div class="p-3.5 rounded-xl border-2 border-slate-200 peer-checked:border-court peer-checked:bg-green-50/70 transition">
                                 <div class="font-extrabold text-base text-slate-900">🤝 A/B 구분 없이 전체 랜덤 혼합</div>
                                 <p class="text-xs text-slate-600 mt-1">A조와 B조 구분 없이 해당 라운드 참석자를 고르게 섞어 파트너 중복과 휴식을 최소화합니다.</p>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer block">
+                            <input type="radio" name="matchMode" value="arrival" class="peer sr-only">
+                            <div class="p-3.5 rounded-xl border-2 border-slate-200 peer-checked:border-court peer-checked:bg-green-50/70 transition">
+                                <div class="font-extrabold text-base text-slate-900">⏱️ 코트 도착(터치) 순서대로 우선 배정</div>
+                                <p class="text-xs text-slate-600 mt-1">1단계에서 터치한 번호(1번, 2번...) 순서대로 1라운드를 먼저 편성하고, 2라운드부터는 휴식자를 우선으로 공정 로테이션합니다.</p>
                             </div>
                         </label>
                     </div>
@@ -397,7 +405,7 @@
         // ==========================================
         // 1. 멀티 클럽 초기 상태 및 기본 4개 클럽 세팅
         // ==========================================
-        const MULTI_CLUB_STORAGE_KEY = 'hanam_tennis_bracket_real_27_v1';
+        const MULTI_CLUB_STORAGE_KEY = 'hanam_tennis_bracket_real_27_v1_arrival';
         const LEGACY_STORAGE_KEY = 'hanam_women_tennis_members_v2';
 
         const DEFAULT_MEMBERS = [
@@ -440,7 +448,7 @@
         };
 
         let members = [];
-        let selectedNames = new Set();
+        let selectedOrder = [];
         // 늦참/조퇴 설정: { [name]: { startRound: 1, endRound: 99 } }
         let attendanceScheduleMap = {};
         let isLateEarlyPanelOpen = false;
@@ -518,11 +526,11 @@
         function syncActiveClubToWorkingState(selectAllByDefault = true) {
             const club = getActiveClub();
             members = club ? club.members : [];
-            selectedNames.clear();
+            selectedOrder = [];
             attendanceScheduleMap = {};
             if (selectAllByDefault) {
                 members.forEach(m => {
-                    selectedNames.add(m.name);
+                    selectedOrder.push(m.name);
                     attendanceScheduleMap[m.name] = { startRound: 1, endRound: 99 };
                 });
             }
@@ -629,10 +637,10 @@
 
         function loadSampleMembers() {
             members = JSON.parse(JSON.stringify(DEFAULT_MEMBERS));
-            selectedNames.clear();
+            selectedOrder = [];
             attendanceScheduleMap = {};
             members.forEach(m => {
-                selectedNames.add(m.name);
+                selectedOrder.push(m.name);
                 attendanceScheduleMap[m.name] = { startRound: 1, endRound: 99 };
             });
             saveMembers(true);
@@ -715,23 +723,27 @@
             grid.innerHTML = '';
 
             const validNames = new Set(members.map(m => m.name));
-            selectedNames.forEach(n => {
+            selectedOrder = selectedOrder.filter(n => {
                 if (!validNames.has(n)) {
-                    selectedNames.delete(n);
                     delete attendanceScheduleMap[n];
+                    return false;
                 }
+                return true;
             });
+
+            const orderIndexMap = new Map();
+            selectedOrder.forEach((n, idx) => orderIndexMap.set(n, idx + 1));
 
             let countA = 0;
             let countB = 0;
             members.forEach(m => {
-                if (selectedNames.has(m.name)) {
+                if (orderIndexMap.has(m.name)) {
                     if (m.group === 'A') countA++;
                     else countB++;
                 }
             });
 
-            document.getElementById('count-total').textContent = selectedNames.size;
+            document.getElementById('count-total').textContent = selectedOrder.length;
             document.getElementById('count-group-a').textContent = countA;
             document.getElementById('count-group-b').textContent = countB;
 
@@ -741,7 +753,8 @@
             }
 
             members.forEach(m => {
-                const isSelected = selectedNames.has(m.name);
+                const arrivalRank = orderIndexMap.get(m.name);
+                const isSelected = arrivalRank !== undefined;
                 const isA = m.group === 'A';
                 const timeTag = isSelected ? getPlayerTimeTag(m.name) : '';
 
@@ -753,17 +766,19 @@
                         : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
                 }`;
                 btn.innerHTML = `
+                    ${isSelected ? `<span class="absolute top-1 left-1.5 text-[10px] font-black px-1.5 py-0.2 rounded-full ${timeTag ? 'bg-amber-500 text-white' : 'bg-court text-white'} leading-tight">${arrivalRank}</span>` : ''}
                     ${isSelected ? `<span class="absolute top-1 right-1.5 text-[11px] font-black ${timeTag ? 'text-amber-600' : 'text-court'}">✓</span>` : ''}
-                    <div class="text-base font-extrabold leading-tight">${m.name}</div>
+                    <div class="text-base font-extrabold leading-tight mt-0.5">${m.name}</div>
                     <div class="text-[11px] font-bold mt-0.5 ${isA ? 'text-sky-600' : 'text-amber-600'}">${m.group}조</div>
                     ${timeTag ? `<div class="mt-1 inline-block bg-amber-500 text-white text-[10px] font-black px-1.5 py-0.5 rounded-md leading-none">${timeTag}</div>` : ''}
                 `;
                 btn.onclick = () => {
-                    if (selectedNames.has(m.name)) {
-                        selectedNames.delete(m.name);
+                    const existingIdx = selectedOrder.indexOf(m.name);
+                    if (existingIdx !== -1) {
+                        selectedOrder.splice(existingIdx, 1);
                         delete attendanceScheduleMap[m.name];
                     } else {
-                        selectedNames.add(m.name);
+                        selectedOrder.push(m.name);
                         if (!attendanceScheduleMap[m.name]) {
                             attendanceScheduleMap[m.name] = { startRound: 1, endRound: 99 };
                         }
@@ -778,13 +793,15 @@
         function toggleAllAttendance(selectAllFlag) {
             if (selectAllFlag) {
                 members.forEach(m => {
-                    selectedNames.add(m.name);
+                    if (!selectedOrder.includes(m.name)) {
+                        selectedOrder.push(m.name);
+                    }
                     if (!attendanceScheduleMap[m.name]) {
                         attendanceScheduleMap[m.name] = { startRound: 1, endRound: 99 };
                     }
                 });
             } else {
-                selectedNames.clear();
+                selectedOrder = [];
                 attendanceScheduleMap = {};
             }
             renderAttendanceGrid();
@@ -803,7 +820,7 @@
         }
 
         function resetAllLateEarly() {
-            selectedNames.forEach(name => {
+            selectedOrder.forEach(name => {
                 attendanceScheduleMap[name] = { startRound: 1, endRound: 99 };
             });
             renderAttendanceGrid();
@@ -816,7 +833,7 @@
             const badge = document.getElementById('late-early-badge');
             const totalRounds = parseInt(document.getElementById('round-count')?.value || '3', 10);
 
-            const attendees = members.filter(m => selectedNames.has(m.name));
+            const attendees = members.filter(m => selectedOrder.includes(m.name));
             let customCount = 0;
             attendees.forEach(m => {
                 const info = attendanceScheduleMap[m.name] || { startRound: 1, endRound: 99 };
@@ -932,7 +949,7 @@
                 return;
             }
             members.push({ name, group: groupSelect.value });
-            selectedNames.add(name);
+            if (!selectedOrder.includes(name)) selectedOrder.push(name);
             attendanceScheduleMap[name] = { startRound: 1, endRound: 99 };
             nameInput.value = '';
             saveMembers(true);
@@ -947,7 +964,7 @@
         function removeMember(idx) {
             const targetName = members[idx].name;
             members.splice(idx, 1);
-            selectedNames.delete(targetName);
+            selectedOrder = selectedOrder.filter(n => n !== targetName);
             delete attendanceScheduleMap[targetName];
             saveMembers(true);
             showToast(`${targetName} 회원님이 삭제되었습니다.`);
@@ -963,7 +980,7 @@
 
         function executeClearAllMembers() {
             members = [];
-            selectedNames.clear();
+            selectedOrder = [];
             attendanceScheduleMap = {};
             document.getElementById('clear-confirm-bar').classList.add('hidden');
             saveMembers(true);
@@ -995,7 +1012,7 @@
                     const grp = match[2] ? match[2].toUpperCase() : 'A';
                     if (!members.some(m => m.name === name)) {
                         members.push({ name, group: grp });
-                        selectedNames.add(name);
+                        if (!selectedOrder.includes(name)) selectedOrder.push(name);
                         attendanceScheduleMap[name] = { startRound: 1, endRound: 99 };
                         addedCount++;
                     }
@@ -1024,7 +1041,14 @@
         }
 
         function generateSchedule() {
-            const attendees = members.filter(m => selectedNames.has(m.name));
+            const memberMap = new Map(members.map(m => [m.name, m]));
+            const attendees = selectedOrder
+                .map((name, idx) => {
+                    const m = memberMap.get(name);
+                    return m ? { ...m, arrivalOrder: idx } : null;
+                })
+                .filter(Boolean);
+
             if (attendees.length < 4) {
                 showToast('복식 경기를 위해 최소 4명 이상의 참석자를 선택해 주세요.');
                 return;
@@ -1056,17 +1080,25 @@
                 const activeCourts = Math.min(maxCourts, Math.floor(availablePlayers.length / 4));
                 const spotsPerRound = activeCourts * 4;
 
-                // 우선순위:
-                // 1) 직전 라운드 휴식자 최우선 (연속 휴식 방지)
-                // 2) 지금까지 뛴 게임 수가 적은 사람 우선 (늦참자 합류 시 자연스럽게 우선 배정됨!)
-                const shuffled = shuffle(availablePlayers);
-                shuffled.sort((a, b) => {
-                    const aRestedPrev = (lastRestRound[a.name] === r - 1) ? 0 : 1;
-                    const bRestedPrev = (lastRestRound[b.name] === r - 1) ? 0 : 1;
-                    if (aRestedPrev !== bRestedPrev) return aRestedPrev - bRestedPrev;
-                    if (playCount[a.name] !== playCount[b.name]) return playCount[a.name] - playCount[b.name];
-                    return 0;
-                });
+                let shuffled;
+                if (mode === 'arrival' && r === 0) {
+                    // 1라운드는 코트 도착(터치) 순번 1번, 2번... 순서대로 우선 배정
+                    shuffled = [...availablePlayers].sort((a, b) => a.arrivalOrder - b.arrivalOrder);
+                } else {
+                    // 우선순위:
+                    // 1) 직전 라운드 휴식자 최우선 (연속 휴식 방지)
+                    // 2) 지금까지 뛴 게임 수가 적은 사람 우선 (늦참자 합류 시 자연스럽게 우선 배정됨!)
+                    // 3) 동률일 경우 도착순 모드에서는 일찍 온 사람 우선
+                    shuffled = shuffle(availablePlayers);
+                    shuffled.sort((a, b) => {
+                        const aRestedPrev = (lastRestRound[a.name] === r - 1) ? 0 : 1;
+                        const bRestedPrev = (lastRestRound[b.name] === r - 1) ? 0 : 1;
+                        if (aRestedPrev !== bRestedPrev) return aRestedPrev - bRestedPrev;
+                        if (playCount[a.name] !== playCount[b.name]) return playCount[a.name] - playCount[b.name];
+                        if (mode === 'arrival') return a.arrivalOrder - b.arrivalOrder;
+                        return 0;
+                    });
+                }
 
                 const activePlayers = shuffled.slice(0, spotsPerRound);
                 const restingPlayers = shuffled.slice(spotsPerRound).map(p => p.name);
@@ -1145,7 +1177,7 @@
 
         function renderScheduleResult(attendeeNames) {
             const counts = {};
-            const allPresentSet = new Set(attendeeNames || members.filter(m => selectedNames.has(m.name)).map(m => m.name));
+            const allPresentSet = new Set(attendeeNames || members.filter(m => selectedOrder.includes(m.name)).map(m => m.name));
             allPresentSet.forEach(n => counts[n] = 0);
 
             currentSchedule.forEach(rd => {
