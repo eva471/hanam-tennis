@@ -254,6 +254,9 @@
                         </button>
                     </div>
                     <div class="flex flex-wrap gap-1.5 mb-3">
+                        <button type="button" onclick="appendNextFourRounds()" class="text-xs font-black bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-2 rounded-xl shadow-2xs transition btn-press">
+                            ➕ 다음 4R 이어서 짜기
+                        </button>
                         <button type="button" onclick="switchTab('tournament')" class="text-xs font-extrabold bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-300 px-3 py-2 rounded-xl transition btn-press">
                             🏆 대회 스코어·순위표 →
                         </button>
@@ -586,6 +589,11 @@
                     <p class="text-xs text-slate-500">이미지를 꾹 눌러 저장하거나 아래 버튼을 누르세요</p>
                 </div>
                 <button type="button" onclick="closeScheduleImageModal()" class="w-9 h-9 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-black text-lg flex items-center justify-center">✕</button>
+            </div>
+            <div id="image-range-selector-bar" class="hidden px-4 py-2 bg-white border-b border-slate-200 flex items-center justify-center gap-1.5 shrink-0">
+                <button type="button" id="img-range-all" onclick="setImageRenderRange('all')" class="px-3 py-1.5 rounded-lg text-xs font-black bg-court text-white transition btn-press">전체 라운드</button>
+                <button type="button" id="img-range-first" onclick="setImageRenderRange('first')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition btn-press">전반부 (1~4R)</button>
+                <button type="button" id="img-range-second" onclick="setImageRenderRange('second')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition btn-press">후반부 (5R~)</button>
             </div>
             <div class="p-3 sm:p-4 overflow-y-auto bg-slate-200/70 flex-1 flex justify-center items-start">
                 <img id="generated-schedule-img" alt="테니스 대진표 이미지" class="w-full h-auto rounded-xl shadow-md border border-slate-300 bg-white">
@@ -2203,6 +2211,33 @@
             }
         }
 
+        function appendNextFourRounds() {
+            if (!currentSchedule || currentSchedule.length === 0) {
+                generateSchedule(false);
+                return;
+            }
+            const curLen = currentSchedule.length;
+            const addCount = 4;
+            const newTotal = curLen + addCount;
+            const roundSelect = document.getElementById('round-count');
+            if (roundSelect) {
+                if (!Array.from(roundSelect.options).some(o => parseInt(o.value, 10) === newTotal)) {
+                    const opt = document.createElement('option');
+                    opt.value = String(newTotal);
+                    opt.textContent = `${newTotal}라운드 (${newTotal * 0.5}시간)`;
+                    roundSelect.appendChild(opt);
+                }
+                roundSelect.value = String(newTotal);
+            }
+            for (let i = 0; i < curLen; i++) {
+                if (currentSchedule[i] && currentSchedule[i].courts.length > 0) {
+                    lockedRoundsSet.add(i);
+                }
+            }
+            generateSchedule(true);
+            showToast(`➕ 기존 ${curLen}R 기록을 이어받아 ${curLen + 1}R~${newTotal}R을 추가로 생성했습니다!`);
+        }
+
         function toggleRoundLock(rIdx) {
             if (lockedRoundsSet.has(rIdx)) { lockedRoundsSet.delete(rIdx); showToast(`🔓 제 ${rIdx + 1} 라운드 유지(고정)가 해제되었습니다.`); }
             else { lockedRoundsSet.add(rIdx); showToast(`🔒 제 ${rIdx + 1} 라운드가 유지(고정)되었습니다.`); }
@@ -3123,10 +3158,25 @@
 
         let latestScheduleDataUrl = '';
         let latestScheduleFilename = '하남여성회_테니스_대진표.png';
+        let currentImageRange = 'all';
+
+        function setImageRenderRange(range) {
+            currentImageRange = range;
+            const activeCls = 'px-3 py-1.5 rounded-lg text-xs font-black bg-court text-white transition btn-press';
+            const inactiveCls = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition btn-press';
+            const btnAll = document.getElementById('img-range-all');
+            const btnFirst = document.getElementById('img-range-first');
+            const btnSecond = document.getElementById('img-range-second');
+            if (btnAll) btnAll.className = range === 'all' ? activeCls : inactiveCls;
+            if (btnFirst) btnFirst.className = range === 'first' ? activeCls : inactiveCls;
+            if (btnSecond) btnSecond.className = range === 'second' ? activeCls : inactiveCls;
+            renderScheduleToCanvas();
+        }
 
         function drawRoundedRect(ctx, x, y, w, h, r) {
             ctx.beginPath();
-            ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y);
+            ctx.moveTo(x + r, y);
+            ctx.lineTo(x + w - r, y);
             ctx.quadraticCurveTo(x + w, y, x + w, y + r);
             ctx.lineTo(x + w, y + h - r);
             ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
@@ -3138,11 +3188,24 @@
         }
 
         function drawHanamShieldOnCanvas(ctx, cx, cy, radius, alpha = 1) {
+            if (alpha < 1) {
+                const size = Math.ceil(radius * 2 + 20);
+                const off = document.createElement('canvas');
+                off.width = size;
+                off.height = size;
+                const octx = off.getContext('2d');
+                drawHanamShieldOnCanvas(octx, size / 2, size / 2, radius, 1);
+                ctx.save();
+                ctx.globalAlpha = alpha;
+                ctx.drawImage(off, cx - size / 2, cy - size / 2);
+                ctx.restore();
+                return;
+            }
             ctx.save();
-            ctx.globalAlpha = alpha;
-            ctx.shadowColor = alpha < 1 ? 'transparent' : 'rgba(0, 0, 0, 0.25)';
-            ctx.shadowBlur = alpha < 1 ? 0 : 12;
-            ctx.shadowOffsetY = alpha < 1 ? 0 : 4;
+            ctx.globalAlpha = 1;
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.25)';
+            ctx.shadowBlur = 12;
+            ctx.shadowOffsetY = 4;
 
             ctx.beginPath();
             ctx.arc(cx, cy, radius, 0, Math.PI * 2);
@@ -3237,9 +3300,18 @@
             const now = new Date();
             const days = ['일', '월', '화', '수', '목', '금', '토'];
             const dateLabel = `${now.getFullYear()}년 ${now.getMonth() + 1}월 ${now.getDate()}일 (${days[now.getDay()]})`;
-            latestScheduleFilename = `${clubName}_대진표_${now.getMonth() + 1}월${now.getDate()}일.png`;
 
-            const validRounds = currentSchedule.filter(rd => rd.courts.length > 0);
+            let filteredRounds = currentSchedule.filter(rd => rd.courts.length > 0);
+            let rangeSuffix = '';
+            if (currentImageRange === 'first') {
+                filteredRounds = filteredRounds.filter(rd => rd.roundNum <= 4);
+                rangeSuffix = '_전반부1-4R';
+            } else if (currentImageRange === 'second') {
+                filteredRounds = filteredRounds.filter(rd => rd.roundNum >= 5);
+                rangeSuffix = '_후반부5R이후';
+            }
+            const validRounds = filteredRounds.length > 0 ? filteredRounds : currentSchedule.filter(rd => rd.courts.length > 0);
+            latestScheduleFilename = `${clubName}_대진표${rangeSuffix}_${now.getMonth() + 1}월${now.getDate()}일.png`;
             const fmtCanvasName = (n) => isGuestPlayer(n) ? `${n}(게)` : n;
 
             const headerH = 182, topPad = 28, bottomPad = 68, roundGap = 24, roundHeaderH = 58, courtRowH = 78, courtGap = 13, restRowH = 56;
@@ -3437,7 +3509,15 @@
 
         function openScheduleImageModal() {
             if (!currentSchedule || currentSchedule.length === 0) { showToast('먼저 대진표를 생성해주세요.'); return; }
-            renderScheduleToCanvas();
+            const hasSecondHalf = currentSchedule.some(rd => rd.roundNum >= 5 && rd.courts.length > 0);
+            const rangeBar = document.getElementById('image-range-selector-bar');
+            if (rangeBar) rangeBar.classList.toggle('hidden', !hasSecondHalf);
+            if (!hasSecondHalf) {
+                currentImageRange = 'all';
+            } else if (currentImageRange === 'all') {
+                currentImageRange = 'second';
+            }
+            setImageRenderRange(currentImageRange);
             document.getElementById('image-preview-modal').classList.remove('hidden');
         }
 
