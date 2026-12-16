@@ -28,9 +28,10 @@
 <body class="text-slate-800 antialiased pb-28">
 
     <header class="bg-court text-white sticky top-0 z-30 shadow-md">
-        <div class="max-w-xl mx-auto px-3 sm:px-4 pt-3.5 pb-2.5 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2 min-w-0">
+        <div class="max-w-xl mx-auto px-3 sm:px-4 pt-3.5 pb-3 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
                 <div class="bg-white rounded-xl p-1 shadow-sm shrink-0 flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11">
+                    <!-- 하남여성회 네이비·골드 방패 공식 엠블럼 SVG -->
                     <svg id="header-club-svg" viewBox="0 0 120 120" class="w-8 h-8 sm:w-9 sm:h-9" xmlns="http://www.w3.org/2000/svg">
                         <path d="M18 22 L60 12 L102 22 L102 58 C102 86 60 108 60 108 C60 108 18 86 18 58 Z" fill="#F8F7F2" stroke="#11224E" stroke-width="5"/>
                         <path d="M24 27 L60 18 L96 27 L96 57 C96 81 60 101 60 101 C60 101 24 81 24 57 Z" fill="none" stroke="#D4AF37" stroke-width="3"/>
@@ -52,29 +53,19 @@
                     <p class="text-[11px] sm:text-xs text-blue-100 font-medium truncate">경기이사 전용 · 게스트 · 대회·청백전</p>
                 </div>
             </div>
-            <div class="flex items-center gap-1 shrink-0">
-                <button type="button" onclick="openInstallAppModal()" class="text-[11px] sm:text-xs bg-[#FEE500] hover:bg-[#FDD835] px-2 sm:px-2.5 py-1.5 rounded-full font-black text-[#191919] shadow-xs transition btn-press whitespace-nowrap">
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="openInstallAppModal()" class="text-xs bg-[#FEE500] hover:bg-[#FDD835] px-3 py-1.5 rounded-full font-black text-[#191919] shadow-xs transition btn-press whitespace-nowrap">
                     📲 앱설치
-                </button>
-                <button type="button" onclick="openAddClubModal()" class="text-[11px] sm:text-xs bg-white/15 hover:bg-white/25 px-2 sm:px-2.5 py-1.5 rounded-full font-bold text-blue-200 border border-white/25 transition btn-press whitespace-nowrap">
-                    +클럽
                 </button>
             </div>
         </div>
 
-        <div class="max-w-xl mx-auto px-3 pb-2.5">
-            <div id="club-switcher-bar" class="flex items-center gap-1.5 overflow-x-auto py-0.5"></div>
-        </div>
-
-        <nav class="max-w-xl mx-auto grid grid-cols-3 bg-court-dark/60 border-t border-white/15">
-            <button id="tab-btn-match" onclick="switchTab('match')" class="py-3 text-xs sm:text-base font-black text-center border-b-4 border-[#FEE500] text-white bg-white/10 transition">
+        <nav class="max-w-xl mx-auto grid grid-cols-2 bg-court-dark/60 border-t border-white/15">
+            <button id="tab-btn-match" onclick="switchTab('match')" class="py-3 text-sm sm:text-base font-black text-center border-b-4 border-[#FEE500] text-white bg-white/10 transition flex items-center justify-center">
                 🎾 대진표 짜기
             </button>
-            <button id="tab-btn-members" onclick="switchTab('members')" class="py-3 text-xs sm:text-base font-bold text-center border-b-4 border-transparent text-blue-100 hover:text-white transition">
+            <button id="tab-btn-members" onclick="switchTab('members')" class="py-3 text-sm sm:text-base font-bold text-center border-b-4 border-transparent text-blue-100 hover:text-white transition flex items-center justify-center">
                 👥 회원관리 (<span id="header-total-members">27</span>)
-            </button>
-            <button id="tab-btn-tournament" onclick="switchTab('tournament')" class="py-3 text-xs sm:text-base font-bold text-center border-b-4 border-transparent text-blue-100 hover:text-white transition">
-                🏆 대회·스코어
             </button>
         </nav>
     </header>
@@ -93,15 +84,9 @@
                     </div>
                     <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-1.5">
                         <button type="button" onclick="openSaveLoadModal()" class="text-xs font-extrabold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 px-2.5 py-2 rounded-lg transition btn-press text-center">💾 저장/불러오기</button>
-                        <button type="button" onclick="switchTab('members')" class="text-xs font-extrabold bg-blue-50 hover:bg-blue-100 text-court border border-court/30 px-2.5 py-2 rounded-lg transition btn-press text-center">
-                            + 참석자 수정
-                        </button>
-                        <button type="button" onclick="resetArrivalOrder()" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-2 rounded-lg transition btn-press text-center">
-                            순번 초기화
-                        </button>
-                        <button type="button" onclick="resetTodaySession()" class="text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-2.5 py-2 rounded-lg transition btn-press text-center">
-                            새 모임
-                        </button>
+                        <button type="button" onclick="switchTab('members')" class="text-xs font-extrabold bg-blue-50 hover:bg-blue-100 text-court border border-court/30 px-2.5 py-2 rounded-lg transition btn-press text-center">+ 참석자 수정</button>
+                        <button type="button" onclick="resetArrivalOrder()" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-2 rounded-lg transition btn-press text-center">순번 초기화</button>
+                        <button type="button" onclick="resetTodaySession()" class="text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-2.5 py-2 rounded-lg transition btn-press text-center">새 모임</button>
                     </div>
                 </div>
 
@@ -157,11 +142,18 @@
 
                     <div id="late-early-panel" class="hidden mt-2.5 bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2.5">
                         <div class="flex items-center justify-between gap-2">
-                            <span class="text-xs font-bold text-slate-600">참석자별 합류·귀가 라운드 선택 <span class="text-[11px] font-medium text-slate-400">(1시간 ≈ 2R)</span></span>
+                            <span class="text-xs font-bold text-slate-600">참석자별 합류·귀가 라운드 선택</span>
                             <button type="button" onclick="resetAllLateEarly()" class="text-xs font-bold text-slate-600 underline hover:text-slate-900 shrink-0">모두 정시로 초기화</button>
                         </div>
                         <div id="late-early-list" class="space-y-2 max-h-64 overflow-y-auto pr-0.5"></div>
                     </div>
+                </div>
+
+                <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-slate-500">🚩 월례대회·청백전 날이신가요?</span>
+                    <button type="button" onclick="openTournamentModal('cb')" class="text-xs font-black bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 px-3 py-1.5 rounded-xl transition btn-press">
+                        🏆 청백전·스코어 열기 →
+                    </button>
                 </div>
             </section>
 
@@ -249,16 +241,24 @@
                             </h2>
                             <p class="text-xs text-slate-500 mt-0.5">* 이름 터치: 자리 교체 · <span class="font-bold text-slate-700">✏️</span> 버튼: 이름 수정/교체</p>
                         </div>
-                        <button type="button" onclick="openLateJoinModal()" class="text-xs sm:text-sm font-black bg-sky-600 hover:bg-sky-700 text-white px-3.5 py-2 rounded-xl shadow-sm transition btn-press flex items-center gap-1">
-                            <span>➕ 합류자 추가</span>
-                        </button>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="openLateJoinModal()" class="text-xs sm:text-sm font-black bg-sky-600 hover:bg-sky-700 text-white px-2.5 sm:px-3 py-2 rounded-xl shadow-sm transition btn-press flex items-center gap-1">
+                                <span>➕ 합류자</span>
+                            </button>
+                            <button type="button" onclick="openEarlyLeaveModal()" class="text-xs sm:text-sm font-black bg-rose-600 hover:bg-rose-700 text-white px-2.5 sm:px-3 py-2 rounded-xl shadow-sm transition btn-press flex items-center gap-1">
+                                <span>👋 조퇴자</span>
+                            </button>
+                            <button type="button" onclick="openScheduleAdjustModal()" class="text-xs sm:text-sm font-black bg-amber-500 hover:bg-amber-600 text-white px-2.5 sm:px-3 py-2 rounded-xl shadow-sm transition btn-press flex items-center gap-1">
+                                <span>⏰ 일정변경</span>
+                            </button>
+                        </div>
                     </div>
                     <div class="flex flex-wrap gap-1.5 mb-3">
                         <button type="button" onclick="appendNextFourRounds()" class="text-xs font-black bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-2 rounded-xl shadow-2xs transition btn-press">
                             ➕ 다음 4R 이어서 짜기
                         </button>
-                        <button type="button" onclick="switchTab('tournament')" class="text-xs font-extrabold bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-300 px-3 py-2 rounded-xl transition btn-press">
-                            🏆 대회 스코어·순위표 →
+                        <button type="button" onclick="openTournamentModal('regular')" class="text-xs font-extrabold bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-300 px-3 py-2 rounded-xl transition btn-press">
+                            🏆 대회 스코어·청백전 →
                         </button>
                         <button type="button" onclick="generateSchedule(true)" class="text-xs font-extrabold bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 px-3 py-2 rounded-xl transition btn-press">
                             🔒 유지 라운드 빼고 다시짜기
@@ -303,7 +303,15 @@
                     </button>
                 </div>
 
-                <!-- 실시간 이름 검색창 & 정렬 전환 바 -->
+                <!-- 오늘 선택된 참석자 실시간 모아보기 칩 바 -->
+                <div id="manage-selected-summary-box" class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 mb-3">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-xs font-black text-court">✅ 오늘 선택된 참석자 (<span id="manage-selected-chip-count">0</span>명)</span>
+                        <span class="text-[11px] text-slate-400 font-bold">칩 터치 시 해제</span>
+                    </div>
+                    <div id="manage-selected-chips" class="flex flex-wrap gap-1.5 min-h-[28px] items-center"></div>
+                </div>
+
                 <div class="flex items-center gap-1.5 mb-3">
                     <div class="relative flex-1 min-w-0">
                         <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm pointer-events-none">🔍</span>
@@ -362,210 +370,219 @@
                     </div>
                 </div>
             </section>
-
-            <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-5">
-                <div class="flex items-center justify-between mb-2.5">
-                    <h2 class="text-lg font-extrabold text-slate-900">🏆 현재 클럽 관리</h2>
-                    <button type="button" id="btn-delete-club" onclick="confirmDeleteCurrentClub()" class="text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-2.5 py-1.5 rounded-lg transition btn-press">이 클럽 삭제</button>
-                </div>
-                <div class="flex gap-2">
-                    <input type="text" id="edit-club-name-input" placeholder="클럽 이름 입력" class="flex-1 text-base font-bold border-2 border-slate-200 rounded-xl px-3.5 py-2 focus:outline-none focus:border-court">
-                    <button type="button" onclick="renameCurrentClub()" class="bg-slate-800 hover:bg-slate-900 text-white text-sm font-bold px-4 py-2 rounded-xl whitespace-nowrap btn-press">이름 저장</button>
-                </div>
-
-                <div id="delete-club-confirm-bar" class="hidden bg-rose-50 border border-rose-300 rounded-xl p-3 mt-3 flex items-center justify-between gap-2">
-                    <span class="text-xs sm:text-sm font-bold text-rose-800">현재 클럽과 소속 명단을 모두 삭제할까요?</span>
-                    <div class="flex gap-1.5 shrink-0">
-                        <button type="button" onclick="executeDeleteCurrentClub()" class="bg-rose-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg">네, 삭제</button>
-                        <button type="button" onclick="cancelDeleteCurrentClub()" class="bg-white text-slate-700 border border-slate-300 text-xs font-bold px-3 py-1.5 rounded-lg">취소</button>
-                    </div>
-                </div>
-            </section>
         </div>
+    </main>
 
-        <!-- 탭 3: 월례·분기대회 스코어 및 청·백팀 대항전 전용 화면 -->
-        <div id="view-tournament" class="hidden space-y-4">
-            <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-3.5 space-y-2.5">
-                <div class="text-xs font-extrabold text-slate-600">🏆 대회 진행 방식 선택</div>
-                <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-xl">
-                    <button type="button" id="tourn-mode-regular" onclick="setTournamentMode('regular')" class="py-2.5 px-2 text-xs sm:text-sm font-black rounded-lg bg-white text-court shadow-2xs transition">📋 기존 대진표 연동</button>
-                    <button type="button" id="tourn-mode-cb" onclick="setTournamentMode('cb')" class="py-2.5 px-2 text-xs sm:text-sm font-bold rounded-lg text-slate-600 hover:text-slate-900 transition">🚩 청·백팀 대항전 (별도)</button>
+    <!-- 대회·스코어 & 청백전 전용 모달 (필요할 때 열어 사용) -->
+    <div id="tournament-modal" class="hidden fixed inset-0 bg-slate-900/80 backdrop-blur-xs z-50 flex flex-col justify-center items-center p-3 sm:p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200">
+            <div class="px-4 py-3 bg-court text-white flex items-center justify-between gap-2 shrink-0">
+                <div class="min-w-0">
+                    <h3 class="text-base sm:text-lg font-black truncate">🏆 월례대회 · 스코어 & 청백전</h3>
+                    <p class="text-[11px] text-blue-100 truncate">원터치 점수 입력 · 자동 저장 및 대회별 기록 보관</p>
                 </div>
-            </section>
-
-            <div id="tourn-regular-wrapper" class="space-y-4">
-                <div id="tournament-empty-hint" class="bg-white rounded-2xl shadow-sm border-2 border-dashed border-slate-300 p-6 text-center space-y-2.5">
-                    <div class="text-3xl">🏆</div>
-                    <div class="text-base font-extrabold text-slate-800">먼저 [🎾 대진표 짜기] 탭에서 경기 대진표를 생성해 주세요</div>
-                    <p class="text-xs text-slate-500">대진표가 생성되면 이곳에서 원터치로 점수를 기록하고 개인·페어별 순위를 자동 집계할 수 있습니다.</p>
-                    <div class="pt-1">
-                        <button type="button" onclick="switchTab('match')" class="bg-court hover:bg-court-dark text-white text-xs sm:text-sm font-black px-4 py-2.5 rounded-xl transition btn-press">🎾 대진표 짜기로 이동 →</button>
-                    </div>
-                </div>
-
-                <div id="tournament-active-content" class="hidden space-y-4">
-                    <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-5 space-y-3">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <div>
-                                <h2 class="text-lg font-extrabold text-slate-900">⚡ 라운드별 원터치 점수 입력</h2>
-                                <p class="text-xs text-slate-500">가운데 점수 버튼을 터치하면 <strong>6:0 ~ 6:5</strong> 원터치 선택창이 열립니다</p>
-                            </div>
-                            <button type="button" onclick="resetAllScores()" class="text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-2.5 py-1.5 rounded-xl transition btn-press">점수 초기화</button>
-                        </div>
-                        <div id="tournament-rounds-container" class="space-y-3.5"></div>
-                    </section>
-
-                    <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-5 space-y-3">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <button type="button" onclick="toggleStandingsPanel()" class="flex-1 flex items-center justify-between text-left btn-press">
-                                <div>
-                                    <h2 class="text-lg font-extrabold text-slate-900">🏆 실시간 대회 순위표 보기</h2>
-                                    <p class="text-xs text-slate-500">승 3점 · 무 1점 · 패 0점 (터치해서 순위표 열기/닫기)</p>
-                                </div>
-                                <span id="standings-toggle-arrow" class="text-xs font-black bg-blue-50 text-court border border-court/25 px-3 py-1.5 rounded-xl shrink-0">▼ 펼치기</span>
-                            </button>
-                        </div>
-
-                        <div id="tournament-standings-collapsible" class="hidden pt-2 border-t border-slate-100 space-y-3">
-                            <div class="flex items-center justify-between gap-2">
-                                <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl flex-1">
-                                    <button type="button" id="rank-tab-individual" onclick="setStandingsMode('individual')" class="py-2 text-xs sm:text-sm font-black rounded-lg bg-white text-court shadow-2xs transition">👤 개인 순위</button>
-                                    <button type="button" id="rank-tab-pair" onclick="setStandingsMode('pair')" class="py-2 text-xs sm:text-sm font-bold rounded-lg text-slate-600 hover:text-slate-900 transition">👥 복식 페어(2인조)</button>
-                                </div>
-                                <button type="button" onclick="copyStandingsForKakao()" class="text-xs font-extrabold bg-[#FEE500] hover:bg-[#FDD835] text-[#191919] px-3 py-2.5 rounded-xl shrink-0 transition btn-press">📋 카톡 복사</button>
-                            </div>
-                            <div id="tournament-standings-list" class="overflow-x-auto"></div>
-                        </div>
-                    </section>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="toggleTournamentSaveDrawer()" class="text-xs font-black bg-[#FEE500] hover:bg-[#FDD835] text-[#191919] px-2.5 py-1.5 rounded-xl shadow-2xs transition btn-press whitespace-nowrap">
+                        💾 대회 저장함 (<span id="tourn-saved-count-badge">0</span>)
+                    </button>
+                    <button type="button" onclick="closeTournamentModal()" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 text-white font-black text-lg flex items-center justify-center">✕</button>
                 </div>
             </div>
 
-            <div id="tourn-cb-wrapper" class="hidden space-y-4">
-                <div id="cb-need-players-hint" class="hidden bg-white rounded-2xl shadow-sm border-2 border-dashed border-slate-300 p-6 text-center space-y-2.5">
-                    <div class="text-3xl">🚩</div>
-                    <div class="text-base font-extrabold text-slate-800">먼저 [👥 회원관리]에서 오늘 참석자 4명 이상을 체크해 주세요</div>
-                    <p class="text-xs text-slate-500">체크된 참석자들을 청팀·백팀으로 나누어 전용 대항전 대진표를 생성할 수 있습니다.</p>
-                    <div class="pt-1">
-                        <button type="button" onclick="switchTab('members')" class="bg-court hover:bg-court-dark text-white text-xs sm:text-sm font-black px-4 py-2.5 rounded-xl transition btn-press">👥 회원관리에서 참석자 체크하기 →</button>
+            <!-- 월례대회·청백전 전용 저장/불러오기 서랍 -->
+            <div id="tournament-save-drawer" class="hidden bg-blue-50 border-b border-blue-200 p-3.5 space-y-2.5 shrink-0">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-black text-court">📁 월례대회 · 청백전 전용 기록 보관함 (최근 15개)</span>
+                    <button type="button" onclick="toggleTournamentSaveDrawer()" class="text-xs font-bold text-slate-500 hover:text-slate-800">접기 ▲</button>
+                </div>
+                <div class="flex gap-1.5">
+                    <input type="text" id="tourn-save-title-input" placeholder="대회명 입력 (예: 12월 월례대회, 송년 청백전)" class="flex-1 text-xs font-bold border border-blue-300 rounded-lg px-2.5 py-2 bg-white focus:outline-none focus:border-court">
+                    <button type="button" onclick="saveTournamentRecord()" class="bg-court hover:bg-court-dark text-white text-xs font-black px-3 py-2 rounded-lg whitespace-nowrap transition btn-press">
+                        💾 대회 저장
+                    </button>
+                </div>
+                <div id="tourn-saved-list" class="space-y-1.5 max-h-44 overflow-y-auto pr-0.5"></div>
+            </div>
+
+            <div class="p-3.5 sm:p-4 overflow-y-auto flex-1 bg-slate-50 space-y-4">
+                <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-3.5 space-y-2.5">
+                    <div class="text-xs font-extrabold text-slate-600">🏆 대회 진행 방식 선택</div>
+                    <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-xl">
+                        <button type="button" id="tourn-mode-regular" onclick="setTournamentMode('regular')" class="py-2.5 px-2 text-xs sm:text-sm font-black rounded-lg bg-white text-court shadow-2xs transition">📋 기존 대진표 연동</button>
+                        <button type="button" id="tourn-mode-cb" onclick="setTournamentMode('cb')" class="py-2.5 px-2 text-xs sm:text-sm font-bold rounded-lg text-slate-600 hover:text-slate-900 transition">🚩 청·백팀 대항전 (별도)</button>
+                    </div>
+                </section>
+
+                <div id="tourn-regular-wrapper" class="space-y-4">
+                    <div id="tournament-empty-hint" class="bg-white rounded-2xl shadow-sm border-2 border-dashed border-slate-300 p-6 text-center space-y-2.5">
+                        <div class="text-3xl">🏆</div>
+                        <div class="text-base font-extrabold text-slate-800">먼저 대진표 화면에서 경기 대진표를 생성해 주세요</div>
+                        <p class="text-xs text-slate-500">대진표가 생성되면 이곳에서 원터치로 점수를 기록하고 개인·페어별 순위를 자동 집계할 수 있습니다.</p>
+                        <div class="pt-1">
+                            <button type="button" onclick="closeTournamentModal()" class="bg-court hover:bg-court-dark text-white text-xs sm:text-sm font-black px-4 py-2.5 rounded-xl transition btn-press">🎾 대진표 화면으로 돌아가기</button>
+                        </div>
+                    </div>
+
+                    <div id="tournament-active-content" class="hidden space-y-4">
+                        <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <h2 class="text-base sm:text-lg font-extrabold text-slate-900">⚡ 라운드별 원터치 점수 입력</h2>
+                                    <p class="text-xs text-slate-500">가운데 점수 버튼을 터치하면 <strong>6:0 ~ 6:5</strong> 선택창이 열립니다</p>
+                                </div>
+                                <button type="button" onclick="resetAllScores()" class="text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-2.5 py-1.5 rounded-xl transition btn-press">점수 초기화</button>
+                            </div>
+                            <div id="tournament-rounds-container" class="space-y-3.5"></div>
+                        </section>
+
+                        <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 space-y-3">
+                            <button type="button" onclick="toggleStandingsPanel()" class="w-full flex items-center justify-between text-left btn-press">
+                                <div>
+                                    <h2 class="text-base sm:text-lg font-extrabold text-slate-900">🏆 실시간 대회 순위표 보기</h2>
+                                    <p class="text-xs text-slate-500">승 3점 · 무 1점 · 패 0점 (터치해서 열기/닫기)</p>
+                                </div>
+                                <span id="standings-toggle-arrow" class="text-xs font-black bg-blue-50 text-court border border-court/25 px-3 py-1.5 rounded-xl shrink-0">▼ 펼치기</span>
+                            </button>
+
+                            <div id="tournament-standings-collapsible" class="hidden pt-2 border-t border-slate-100 space-y-3">
+                                <div class="flex items-center justify-between gap-2">
+                                    <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl flex-1">
+                                        <button type="button" id="rank-tab-individual" onclick="setStandingsMode('individual')" class="py-2 text-xs sm:text-sm font-black rounded-lg bg-white text-court shadow-2xs transition">👤 개인 순위</button>
+                                        <button type="button" id="rank-tab-pair" onclick="setStandingsMode('pair')" class="py-2 text-xs sm:text-sm font-bold rounded-lg text-slate-600 hover:text-slate-900 transition">👥 복식 페어(2인조)</button>
+                                    </div>
+                                    <button type="button" onclick="copyStandingsForKakao()" class="text-xs font-extrabold bg-[#FEE500] hover:bg-[#FDD835] text-[#191919] px-3 py-2.5 rounded-xl shrink-0 transition btn-press">📋 카톡 복사</button>
+                                </div>
+                                <div id="tournament-standings-list" class="overflow-x-auto"></div>
+                            </div>
+                        </section>
                     </div>
                 </div>
 
-                <div id="cb-main-content" class="space-y-4">
-                    <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-5 space-y-3.5">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <div>
-                                <h2 class="text-lg font-extrabold text-slate-900">🚩 1단계: 청팀 · 백팀 편성</h2>
-                                <p class="text-xs text-slate-500">이름을 터치하면 청팀 ↔ 백팀이 바뀝니다</p>
-                            </div>
-                            <button type="button" onclick="autoBalanceCheongBaek()" class="text-xs font-black bg-sky-600 hover:bg-sky-700 text-white px-3 py-2 rounded-xl shadow-2xs transition btn-press">🎲 A·B조 골고루 랜덤 나누기</button>
+                <div id="tourn-cb-wrapper" class="hidden space-y-4">
+                    <div id="cb-need-players-hint" class="hidden bg-white rounded-2xl shadow-sm border-2 border-dashed border-slate-300 p-6 text-center space-y-2.5">
+                        <div class="text-3xl">🚩</div>
+                        <div class="text-base font-extrabold text-slate-800">먼저 [👥 회원관리]에서 오늘 참석자 4명 이상을 체크해 주세요</div>
+                        <p class="text-xs text-slate-500">체크된 참석자들을 청팀·백팀으로 나누어 전용 대항전 대진표를 생성할 수 있습니다.</p>
+                        <div class="pt-1">
+                            <button type="button" onclick="closeTournamentModal(); switchTab('members');" class="bg-court hover:bg-court-dark text-white text-xs sm:text-sm font-black px-4 py-2.5 rounded-xl transition btn-press">👥 회원관리에서 참석자 체크하기 →</button>
                         </div>
+                    </div>
 
-                        <div class="grid grid-cols-2 gap-2.5">
-                            <div class="bg-sky-50/90 border-2 border-sky-300 rounded-2xl p-3">
-                                <div class="flex items-center justify-between mb-2">
-                                    <span class="text-sm font-black text-sky-900">🔵 청팀</span>
-                                    <span class="text-xs font-black bg-sky-600 text-white px-2 py-0.5 rounded-full"><span id="cb-blue-count">0</span>명</span>
-                                </div>
-                                <div id="cb-blue-list" class="flex flex-wrap gap-1.5 min-h-[44px]"></div>
-                            </div>
-                            <div class="bg-amber-50/80 border-2 border-amber-300 rounded-2xl p-3">
-                                <div class="flex items-center justify-between mb-2">
-                                    <span class="text-sm font-black text-amber-950">⚪ 백팀</span>
-                                    <span class="text-xs font-black bg-amber-500 text-white px-2 py-0.5 rounded-full"><span id="cb-white-count">0</span>명</span>
-                                </div>
-                                <div id="cb-white-list" class="flex flex-wrap gap-1.5 min-h-[44px]"></div>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-2 gap-2.5 pt-1">
-                            <div>
-                                <label class="block text-xs font-bold text-slate-600 mb-1">사용 코트 수</label>
-                                <select id="cb-court-count" class="w-full text-sm font-bold border-2 border-slate-200 rounded-xl px-2.5 py-2 bg-white">
-                                    <option value="1">1코트</option>
-                                    <option value="2" selected>2코트</option>
-                                    <option value="3">3코트</option>
-                                    <option value="4">4코트</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-slate-600 mb-1">라운드 수 (시간당 2R)</label>
-                                <select id="cb-round-count" class="w-full text-sm font-bold border-2 border-slate-200 rounded-xl px-2.5 py-2 bg-white">
-                                    <option value="2">2라운드 (1시간)</option>
-                                    <option value="3">3라운드</option>
-                                    <option value="4" selected>4라운드 (2시간)</option>
-                                    <option value="5">5라운드</option>
-                                    <option value="6">6라운드 (3시간)</option>
-                                    <option value="7">7라운드</option>
-                                    <option value="8">8라운드 (4시간)</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <button type="button" onclick="generateCheongBaekSchedule()" class="w-full bg-court hover:bg-court-dark text-white text-base font-black py-3.5 rounded-2xl shadow-md transition btn-press">🚩 청팀 vs 백팀 대진표 생성하기</button>
-                    </section>
-
-                    <div id="cb-result-wrapper" class="hidden space-y-4">
-                        <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-5 space-y-3">
+                    <div id="cb-main-content" class="space-y-4">
+                        <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 space-y-3.5">
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <div>
-                                    <h2 class="text-lg font-extrabold text-slate-900">⚡ 청백전 대진표 · 원터치 점수 입력</h2>
-                                    <p class="text-xs text-slate-500">왼쪽은 <strong>🔵 청팀 페어</strong>, 오른쪽은 <strong>⚪ 백팀 페어</strong>입니다</p>
+                                    <h2 class="text-base sm:text-lg font-extrabold text-slate-900">🚩 1단계: 청팀 · 백팀 편성</h2>
+                                    <p class="text-xs text-slate-500">이름을 터치하면 청팀 ↔ 백팀이 바뀝니다</p>
                                 </div>
-                                <div class="flex gap-1.5">
-                                    <button type="button" onclick="resetCheongBaekScores()" class="text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-2.5 py-1.5 rounded-xl transition btn-press">점수 초기화</button>
-                                    <button type="button" onclick="generateCheongBaekSchedule()" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-xl btn-press">🔄 대진 다시짜기</button>
+                                <button type="button" onclick="autoBalanceCheongBaek()" class="text-xs font-black bg-sky-600 hover:bg-sky-700 text-white px-3 py-2 rounded-xl shadow-2xs transition btn-press">🎲 A·B조 골고루 나누기</button>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <div class="bg-sky-50/90 border-2 border-sky-300 rounded-2xl p-3">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-sm font-black text-sky-900">🔵 청팀</span>
+                                        <span class="text-xs font-black bg-sky-600 text-white px-2 py-0.5 rounded-full"><span id="cb-blue-count">0</span>명</span>
+                                    </div>
+                                    <div id="cb-blue-list" class="flex flex-wrap gap-1.5 min-h-[44px]"></div>
+                                </div>
+                                <div class="bg-amber-50/80 border-2 border-amber-300 rounded-2xl p-3">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-sm font-black text-amber-950">⚪ 백팀</span>
+                                        <span class="text-xs font-black bg-amber-500 text-white px-2 py-0.5 rounded-full"><span id="cb-white-count">0</span>명</span>
+                                    </div>
+                                    <div id="cb-white-list" class="flex flex-wrap gap-1.5 min-h-[44px]"></div>
                                 </div>
                             </div>
-                            <div id="cb-rounds-container" class="space-y-3.5"></div>
+
+                            <div class="grid grid-cols-2 gap-2.5 pt-1">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 mb-1">사용 코트 수</label>
+                                    <select id="cb-court-count" class="w-full text-sm font-bold border-2 border-slate-200 rounded-xl px-2.5 py-2 bg-white">
+                                        <option value="1">1코트</option>
+                                        <option value="2" selected>2코트</option>
+                                        <option value="3">3코트</option>
+                                        <option value="4">4코트</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 mb-1">라운드 수 (시간당 2R)</label>
+                                    <select id="cb-round-count" class="w-full text-sm font-bold border-2 border-slate-200 rounded-xl px-2.5 py-2 bg-white">
+                                        <option value="2">2라운드 (1시간)</option>
+                                        <option value="3">3라운드</option>
+                                        <option value="4" selected>4라운드 (2시간)</option>
+                                        <option value="5">5라운드</option>
+                                        <option value="6">6라운드 (3시간)</option>
+                                        <option value="7">7라운드</option>
+                                        <option value="8">8라운드 (4시간)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <button type="button" onclick="generateCheongBaekSchedule()" class="w-full bg-court hover:bg-court-dark text-white text-base font-black py-3.5 rounded-2xl shadow-md transition btn-press">🚩 청팀 vs 백팀 대진표 생성하기</button>
                         </section>
 
-                        <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-5 space-y-3">
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <button type="button" onclick="toggleCbStandingsPanel()" class="flex-1 flex items-center justify-between text-left btn-press">
+                        <div id="cb-result-wrapper" class="hidden space-y-4">
+                            <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 space-y-3">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
                                     <div>
-                                        <h2 class="text-lg font-extrabold text-slate-900">🏆 청·백전 성적·순위표 보기</h2>
+                                        <h2 class="text-base sm:text-lg font-extrabold text-slate-900">⚡ 청백전 대진표 · 원터치 점수 입력</h2>
+                                        <p class="text-xs text-slate-500">왼쪽은 <strong>🔵 청팀 페어</strong>, 오른쪽은 <strong>⚪ 백팀 페어</strong>입니다</p>
+                                    </div>
+                                    <div class="flex gap-1.5">
+                                        <button type="button" onclick="resetCheongBaekScores()" class="text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-2.5 py-1.5 rounded-xl transition btn-press">점수 초기화</button>
+                                        <button type="button" onclick="generateCheongBaekSchedule()" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-xl btn-press">🔄 대진 다시짜기</button>
+                                    </div>
+                                </div>
+                                <div id="cb-rounds-container" class="space-y-3.5"></div>
+                            </section>
+
+                            <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 space-y-3">
+                                <button type="button" onclick="toggleCbStandingsPanel()" class="w-full flex items-center justify-between text-left btn-press">
+                                    <div>
+                                        <h2 class="text-base sm:text-lg font-extrabold text-slate-900">🏆 청·백전 성적·순위표 보기</h2>
                                         <p class="text-xs text-slate-500">팀 승리 현황 및 개인 성적 (터치해서 열기/닫기)</p>
                                     </div>
                                     <span id="cb-standings-toggle-arrow" class="text-xs font-black bg-blue-50 text-court border border-court/25 px-3 py-1.5 rounded-xl shrink-0">▼ 펼치기</span>
                                 </button>
-                            </div>
 
-                            <div id="cb-standings-collapsible" class="hidden pt-2 border-t border-slate-100 space-y-3">
-                                <div class="flex items-center justify-between gap-2">
-                                    <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl flex-1">
-                                        <button type="button" id="cb-rank-tab-team" onclick="setCbStandingsMode('team')" class="py-2 text-xs sm:text-sm font-black rounded-lg bg-white text-court shadow-2xs transition">🚩 팀 성적</button>
-                                        <button type="button" id="cb-rank-tab-individual" onclick="setCbStandingsMode('individual')" class="py-2 text-xs sm:text-sm font-bold rounded-lg text-slate-600 hover:text-slate-900 transition">🏅 개인 성적</button>
-                                    </div>
-                                    <button type="button" onclick="copyCheongBaekForKakao()" class="text-xs font-extrabold bg-[#FEE500] hover:bg-[#FDD835] text-[#191919] px-3 py-2.5 rounded-xl shrink-0 transition btn-press">📋 카톡 복사</button>
-                                </div>
-
-                                <div id="cb-team-standings-view" class="space-y-2.5">
-                                    <div id="cb-winner-banner" class="bg-slate-100 text-slate-700 text-center py-2 px-3 rounded-xl text-xs sm:text-sm font-black">점수를 입력하면 승리 팀이 표시됩니다</div>
-                                    <div class="grid grid-cols-11 items-center gap-2 text-center bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
-                                        <div id="cb-blue-card" class="col-span-5 bg-sky-600 text-white rounded-xl py-3 px-2 shadow-xs transition">
-                                            <div id="cb-blue-title" class="text-xs font-extrabold opacity-95">🔵 청팀</div>
-                                            <div id="cb-score-blue-record" class="text-2xl sm:text-3xl font-black mt-0.5">0승 0패</div>
-                                            <div id="cb-score-blue-detail" class="text-xs font-extrabold text-sky-100 mt-1">득실 0 (0:0)</div>
+                                <div id="cb-standings-collapsible" class="hidden pt-2 border-t border-slate-100 space-y-3">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl flex-1">
+                                            <button type="button" id="cb-rank-tab-team" onclick="setCbStandingsMode('team')" class="py-2 text-xs sm:text-sm font-black rounded-lg bg-white text-court shadow-2xs transition">🚩 팀 성적</button>
+                                            <button type="button" id="cb-rank-tab-individual" onclick="setCbStandingsMode('individual')" class="py-2 text-xs sm:text-sm font-bold rounded-lg text-slate-600 hover:text-slate-900 transition">🏅 개인 성적</button>
                                         </div>
-                                        <div class="col-span-1 text-xs font-black text-slate-400">VS</div>
-                                        <div id="cb-white-card" class="col-span-5 bg-amber-500 text-white rounded-xl py-3 px-2 shadow-xs transition">
-                                            <div id="cb-white-title" class="text-xs font-extrabold opacity-95">⚪ 백팀</div>
-                                            <div id="cb-score-white-record" class="text-2xl sm:text-3xl font-black mt-0.5">0승 0패</div>
-                                            <div id="cb-score-white-detail" class="text-xs font-extrabold text-amber-100 mt-1">득실 0 (0:0)</div>
+                                        <button type="button" onclick="copyCheongBaekForKakao()" class="text-xs font-extrabold bg-[#FEE500] hover:bg-[#FDD835] text-[#191919] px-3 py-2.5 rounded-xl shrink-0 transition btn-press">📋 카톡 복사</button>
+                                    </div>
+
+                                    <div id="cb-team-standings-view" class="space-y-2.5">
+                                        <div id="cb-winner-banner" class="bg-slate-100 text-slate-700 text-center py-2 px-3 rounded-xl text-xs sm:text-sm font-black">점수를 입력하면 승리 팀이 표시됩니다</div>
+                                        <div class="grid grid-cols-11 items-center gap-2 text-center bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
+                                            <div id="cb-blue-card" class="col-span-5 bg-sky-600 text-white rounded-xl py-3 px-2 shadow-xs transition">
+                                                <div id="cb-blue-title" class="text-xs font-extrabold opacity-95">🔵 청팀</div>
+                                                <div id="cb-score-blue-record" class="text-2xl sm:text-3xl font-black mt-0.5">0승 0패</div>
+                                                <div id="cb-score-blue-detail" class="text-xs font-extrabold text-sky-100 mt-1">득실 0 (0:0)</div>
+                                            </div>
+                                            <div class="col-span-1 text-xs font-black text-slate-400">VS</div>
+                                            <div id="cb-white-card" class="col-span-5 bg-amber-500 text-white rounded-xl py-3 px-2 shadow-xs transition">
+                                                <div id="cb-white-title" class="text-xs font-extrabold opacity-95">⚪ 백팀</div>
+                                                <div id="cb-score-white-record" class="text-2xl sm:text-3xl font-black mt-0.5">0승 0패</div>
+                                                <div id="cb-score-white-detail" class="text-xs font-extrabold text-amber-100 mt-1">득실 0 (0:0)</div>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
 
-                                <div id="cb-individual-standings-view" class="hidden">
-                                    <div id="cb-individual-standings" class="overflow-x-auto"></div>
+                                    <div id="cb-individual-standings-view" class="hidden">
+                                        <div id="cb-individual-standings" class="overflow-x-auto"></div>
+                                    </div>
                                 </div>
-                            </div>
-                        </section>
+                            </section>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-    </main>
+    </div>
 
     <!-- 하단 고정 카톡 공유 버튼 바 -->
     <div id="bottom-share-bar" class="hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-slate-200 p-2 sm:p-3 z-30 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
@@ -605,16 +622,45 @@
         </div>
     </div>
 
-    <!-- 새 클럽 추가 모달 -->
-    <div id="add-club-modal" class="hidden fixed inset-0 bg-slate-900/75 backdrop-blur-xs z-50 flex justify-center items-center p-4">
-        <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200">
-            <h3 class="text-lg font-black text-slate-900 mb-1">➕ 새 클럽 추가</h3>
-            <p class="text-xs text-slate-500 mb-3">추가된 클럽은 별도의 회원 명단과 대진표 제목으로 관리됩니다.</p>
-            <input type="text" id="new-club-name-input" placeholder="예: 하남 아침반, 주말 번개팀" class="w-full text-base font-bold border-2 border-slate-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-court mb-4" onkeydown="if(event.key==='Enter') executeAddClub()">
-            <div class="grid grid-cols-2 gap-2">
-                <button type="button" onclick="closeAddClubModal()" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">취소</button>
-                <button type="button" onclick="executeAddClub()" class="py-2.5 rounded-xl bg-court hover:bg-court-dark text-white font-black text-sm">추가하기</button>
+    <!-- 늦참·조퇴자 일정 변경 모달 -->
+    <div id="schedule-adjust-modal" class="hidden fixed inset-0 bg-slate-900/75 backdrop-blur-xs z-50 flex justify-center items-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200 space-y-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="text-lg font-black text-slate-900">⏰ 늦참 · 조퇴 일정 즉시 변경</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">예정과 다르게 늦게 오거나 더 치고 가는 분의 라운드를 바꿉니다</p>
+                </div>
+                <button type="button" onclick="closeScheduleAdjustModal()" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-black">✕</button>
             </div>
+            <div id="schedule-adjust-list" class="space-y-2.5 max-h-64 overflow-y-auto"></div>
+            <button type="button" onclick="applyScheduleAdjustments()" class="w-full bg-court hover:bg-court-dark text-white text-xs sm:text-sm font-black py-3 rounded-xl shadow-sm transition btn-press">
+                ✅ 변경된 일정 반영해 남은 라운드 다시짜기
+            </button>
+        </div>
+    </div>
+
+    <!-- 조퇴자 제외 모달 -->
+    <div id="early-leave-modal" class="hidden fixed inset-0 bg-slate-900/75 backdrop-blur-xs z-50 flex justify-center items-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200 space-y-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="text-lg font-black text-slate-900">👋 조퇴자 제외 (중도 귀가)</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">귀가하시는 분 이후 라운드를 남은 인원으로 재배정합니다</p>
+                </div>
+                <button type="button" onclick="closeEarlyLeaveModal()" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-black">✕</button>
+            </div>
+            <div>
+                <label class="block text-xs font-extrabold text-slate-700 mb-1.5">1) 귀가하실 분 선택 (터치)</label>
+                <input type="hidden" id="early-leave-selected-name">
+                <div id="early-leave-player-chips" class="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto p-2 bg-slate-50 rounded-xl border border-slate-200"></div>
+            </div>
+            <div>
+                <label class="block text-xs font-extrabold text-slate-700 mb-1">2) 언제까지 치고 가시나요?</label>
+                <select id="early-leave-end-round" class="w-full text-sm font-black border-2 border-rose-300 bg-rose-50/70 text-rose-950 rounded-xl px-3 py-2.5 focus:outline-none focus:border-rose-500"></select>
+            </div>
+            <button type="button" onclick="applyEarlyLeave()" class="w-full bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-black py-3 rounded-xl shadow-sm transition btn-press">
+                ✅ 앞 라운드는 유지 · 다음 라운드부터 제외하고 다시짜기
+            </button>
         </div>
     </div>
 
@@ -709,12 +755,10 @@
                 </div>
                 <button type="button" onclick="closeLateJoinModal()" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-black">✕</button>
             </div>
-
             <div>
                 <label class="block text-xs font-extrabold text-slate-700 mb-1.5">1) 미출석 정회원 터치 선택 (가나다순)</label>
                 <div id="late-join-unattended-chips" class="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto p-2 bg-slate-50 rounded-xl border border-slate-200"></div>
             </div>
-
             <div>
                 <label class="block text-xs font-extrabold text-slate-700 mb-1">2) 또는 합류자 이름 직접 입력 (게스트/회원)</label>
                 <div class="flex gap-1.5">
@@ -725,12 +769,10 @@
                     </select>
                 </div>
             </div>
-
             <div>
                 <label class="block text-xs font-extrabold text-slate-700 mb-1">3) 몇 라운드부터 합류할까요?</label>
                 <select id="late-join-start-round" class="w-full text-sm font-black border-2 border-amber-300 bg-amber-50/70 text-amber-950 rounded-xl px-3 py-2.5 focus:outline-none focus:border-court"></select>
             </div>
-
             <div class="space-y-2 pt-1">
                 <button type="button" onclick="applyLateJoin(true)" class="w-full bg-court hover:bg-court-dark text-white text-xs sm:text-sm font-black py-3 rounded-xl shadow-sm transition btn-press">
                     ⚡ 이전 라운드 유지 · 합류 R부터 우선 재배정
@@ -795,7 +837,6 @@
             </div>
 
             <div class="p-4 overflow-y-auto space-y-4 flex-1">
-                <!-- 새 히스토리 슬롯으로 저장 -->
                 <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-3 space-y-2">
                     <div class="text-xs font-extrabold text-court">📌 현재 모임 기록을 목록에 추가 저장</div>
                     <div class="flex gap-1.5">
@@ -806,24 +847,18 @@
                     </div>
                 </div>
 
-                <!-- 저장된 모임 히스토리 목록 -->
                 <div class="space-y-2">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-extrabold text-slate-700">📅 저장된 모임 기록 (최근 10개)</span>
                         <span id="history-count-badge" class="text-[11px] font-bold text-slate-500">0 / 10개</span>
                     </div>
-                    <div id="saved-history-list" class="space-y-2 max-h-60 overflow-y-auto pr-0.5">
-                        <!-- JS 동적 렌더링 -->
-                    </div>
+                    <div id="saved-history-list" class="space-y-2 max-h-60 overflow-y-auto pr-0.5"></div>
                 </div>
 
-                <!-- 백업 파일 내보내기 / 가져오기 -->
                 <div class="border-t border-slate-200 pt-3 space-y-2">
                     <div class="text-xs font-extrabold text-slate-700">📄 카톡·폰 교체용 백업 파일 (.json)</div>
                     <div class="grid grid-cols-2 gap-2">
-                        <button type="button" onclick="exportSessionJsonFile()" class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-black py-2.5 rounded-xl transition btn-press">
-                            📥 백업 파일 저장
-                        </button>
+                        <button type="button" onclick="exportSessionJsonFile()" class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-black py-2.5 rounded-xl transition btn-press">📥 백업 파일 저장</button>
                         <label class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black py-2.5 rounded-xl transition btn-press text-center cursor-pointer flex items-center justify-center">
                             <span>📤 파일 불러오기</span>
                             <input type="file" id="session-json-file-input" accept=".json,application/json" class="hidden" onchange="importSessionJsonFile(event)">
@@ -839,7 +874,8 @@
     <textarea id="clipboard-helper" class="sr-only" aria-hidden="true"></textarea>
 
     <script>
-        const MULTI_CLUB_STORAGE_KEY = 'hanam_tennis_bracket_real_27_v3';
+        const CLUB_NAME = '하남여성회';
+        const MULTI_CLUB_STORAGE_KEY = 'hanam_tennis_bracket_real_27_v5';
 
         const DEFAULT_MEMBERS = [
             { name: '홍진경', group: 'A' }, { name: '탁수현', group: 'A' }, { name: '지남미', group: 'A' },
@@ -853,11 +889,6 @@
             { name: '엄정화', group: 'B' }, { name: '박은영', group: 'B' }, { name: '이은미', group: 'B' }
         ];
 
-        const DEFAULT_CLUBS = [
-            { id: 'club_hanam', name: '하남여성회', members: JSON.parse(JSON.stringify(DEFAULT_MEMBERS)) }
-        ];
-
-        let appState = { activeClubId: 'club_hanam', clubs: JSON.parse(JSON.stringify(DEFAULT_CLUBS)) };
         let members = JSON.parse(JSON.stringify(DEFAULT_MEMBERS));
         let checkedAttendees = [];
         let arrivalOrderList = [];
@@ -880,15 +911,6 @@
         let cbTeamMap = {};
         let cbSchedule = [];
         let scoringTarget = null;
-
-        function getActiveClub() {
-            let club = appState.clubs.find(c => c.id === appState.activeClubId);
-            if (!club && appState.clubs.length > 0) {
-                club = appState.clubs[0];
-                appState.activeClubId = club.id;
-            }
-            return club;
-        }
 
         function getAllRosterPool() {
             return [...members.map(m => ({ ...m, isGuest: false })), ...todayGuests.map(g => ({ ...g, isGuest: true }))];
@@ -913,68 +935,23 @@
             helper.classList.remove('sr-only');
             helper.select();
             helper.setSelectionRange(0, 99999);
-            try {
-                document.execCommand('copy');
-                showToast(successMsg);
-            } catch (e) {
-                showToast('복사에 실패했습니다. 직접 선택해 복사해 주세요.');
-            }
+            try { document.execCommand('copy'); showToast(successMsg); }
+            catch (e) { showToast('복사에 실패했습니다. 직접 선택해 복사해 주세요.'); }
             helper.classList.add('sr-only');
         }
 
-        function initMembers() {
-            try {
-                const savedMulti = localStorage.getItem(MULTI_CLUB_STORAGE_KEY);
-                if (savedMulti) {
-                    const parsed = JSON.parse(savedMulti);
-                    if (parsed && Array.isArray(parsed.clubs) && parsed.clubs.length > 0) {
-                        appState = parsed;
-                        const active = getActiveClub();
-                        if (active && (!Array.isArray(active.members) || active.members.length === 0)) {
-                            active.members = JSON.parse(JSON.stringify(DEFAULT_MEMBERS));
-                            saveMembers(false);
-                        }
-                    }
-                }
-            } catch (e) {}
-            syncActiveClubToWorkingState();
-            renderAll();
-        }
-
-        function syncActiveClubToWorkingState() {
-            const club = getActiveClub();
-            members = club ? club.members : [];
-            checkedAttendees = [];
-            arrivalOrderList = [];
-            todayGuests = [];
-            injuredAttendees.clear();
-            attendanceScheduleMap = {};
-            currentSchedule = [];
-            swapSelection = null;
-            lockedRoundsSet.clear();
-            cbTeamMap = {};
-            cbSchedule = [];
-            document.getElementById('result-section')?.classList.add('hidden');
-            document.getElementById('bottom-share-bar')?.classList.add('hidden');
-            document.getElementById('delete-club-confirm-bar')?.classList.add('hidden');
-            document.getElementById('clear-confirm-bar')?.classList.add('hidden');
-            document.getElementById('bulk-preview-box')?.classList.add('hidden');
-        }
-
         function saveMembers(shouldRender = true) {
-            const club = getActiveClub();
-            if (club) club.members = members;
-            try { localStorage.setItem(MULTI_CLUB_STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+            try { localStorage.setItem(MULTI_CLUB_STORAGE_KEY, JSON.stringify({ members })); } catch (e) {}
             saveSessionSnapshot();
             if (shouldRender) renderAll();
         }
 
         function getSessionStorageKey() {
-            return `${MULTI_CLUB_STORAGE_KEY}_session_${appState.activeClubId}`;
+            return `${MULTI_CLUB_STORAGE_KEY}_session`;
         }
 
         function getHistoryStorageKey() {
-            return `${MULTI_CLUB_STORAGE_KEY}_history_${appState.activeClubId}`;
+            return `${MULTI_CLUB_STORAGE_KEY}_history`;
         }
 
         function loadHistoryList() {
@@ -989,9 +966,7 @@
 
         function persistHistoryList(list) {
             window._memoryHistoryList = list;
-            try {
-                localStorage.setItem(getHistoryStorageKey(), JSON.stringify(list));
-            } catch (e) {}
+            try { localStorage.setItem(getHistoryStorageKey(), JSON.stringify(list)); } catch (e) {}
         }
 
         function buildSessionPayload(customMemo = '') {
@@ -1136,12 +1111,8 @@
                             <button type="button" onclick="deleteHistorySlot(${idx})" class="text-[11px] font-bold text-slate-400 hover:text-rose-600 px-1.5 py-0.5">삭제</button>
                         </div>
                         <div class="grid grid-cols-2 gap-1.5">
-                            <button type="button" onclick="loadHistorySlot(${idx}, false)" class="bg-court hover:bg-court-dark text-white text-[11px] font-black py-1.5 px-2 rounded-lg transition btn-press">
-                                📂 대진표+전체 복원
-                            </button>
-                            <button type="button" onclick="loadHistorySlot(${idx}, true)" class="bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-[11px] font-extrabold py-1.5 px-2 rounded-lg transition btn-press">
-                                👥 참석자만 불러오기
-                            </button>
+                            <button type="button" onclick="loadHistorySlot(${idx}, false)" class="bg-court hover:bg-court-dark text-white text-[11px] font-black py-1.5 px-2 rounded-lg transition btn-press">📂 대진표+전체 복원</button>
+                            <button type="button" onclick="loadHistorySlot(${idx}, true)" class="bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-[11px] font-extrabold py-1.5 px-2 rounded-lg transition btn-press">👥 참석자만 불러오기</button>
                         </div>
                     </div>
                 `;
@@ -1174,11 +1145,9 @@
             renderAll();
             renderTournamentTab();
             closeSaveLoadModal();
-            if (attendeesOnly) {
-                showToast(`👥 [${item.dateLabel}] 참석자 ${checkedAttendees.length}명 명단만 불러왔습니다!`);
-            } else {
-                showToast(`📂 [${item.dateLabel}] 대진표와 기록을 모두 복원했습니다!`);
-            }
+            showToast(attendeesOnly
+                ? `👥 [${item.dateLabel}] 참석자 ${checkedAttendees.length}명 명단만 불러왔습니다!`
+                : `📂 [${item.dateLabel}] 대진표와 기록을 모두 복원했습니다!`);
         }
 
         function deleteHistorySlot(idx) {
@@ -1191,11 +1160,9 @@
 
         function exportSessionJsonFile() {
             try {
-                const club = getActiveClub();
-                const clubName = club ? club.name : '하남여성회';
                 const now = new Date();
                 const payload = {
-                    clubName,
+                    clubName: CLUB_NAME,
                     members,
                     session: buildSessionPayload('백업파일'),
                     history: loadHistoryList()
@@ -1204,7 +1171,7 @@
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
                 a.href = url;
-                a.download = `${clubName}_테니스백업_${now.getMonth() + 1}월${now.getDate()}일.json`;
+                a.download = `${CLUB_NAME}_테니스백업_${now.getMonth() + 1}월${now.getDate()}일.json`;
                 document.body.appendChild(a);
                 a.click();
                 document.body.removeChild(a);
@@ -1222,17 +1189,10 @@
             reader.onload = function (e) {
                 try {
                     const parsed = JSON.parse(e.target.result);
-                    if (Array.isArray(parsed.members) && parsed.members.length > 0) {
-                        members = parsed.members;
-                    }
-                    if (Array.isArray(parsed.history)) {
-                        persistHistoryList(parsed.history);
-                    }
-                    if (parsed.session) {
-                        applySessionPayload(parsed.session, false);
-                    } else if (parsed.checkedAttendees) {
-                        applySessionPayload(parsed, false);
-                    }
+                    if (Array.isArray(parsed.members) && parsed.members.length > 0) members = parsed.members;
+                    if (Array.isArray(parsed.history)) persistHistoryList(parsed.history);
+                    if (parsed.session) applySessionPayload(parsed.session, false);
+                    else if (parsed.checkedAttendees) applySessionPayload(parsed, false);
                     saveMembers(true);
                     renderTournamentTab();
                     closeSaveLoadModal();
@@ -1269,17 +1229,11 @@
                 const savedMulti = localStorage.getItem(MULTI_CLUB_STORAGE_KEY);
                 if (savedMulti) {
                     const parsed = JSON.parse(savedMulti);
-                    if (parsed && Array.isArray(parsed.clubs) && parsed.clubs.length > 0) {
-                        appState = parsed;
-                        const active = getActiveClub();
-                        if (active && (!Array.isArray(active.members) || active.members.length === 0)) {
-                            active.members = JSON.parse(JSON.stringify(DEFAULT_MEMBERS));
-                            saveMembers(false);
-                        }
+                    if (parsed && Array.isArray(parsed.members) && parsed.members.length > 0) {
+                        members = parsed.members;
                     }
                 }
             } catch (e) {}
-            syncActiveClubToWorkingState();
             const restored = restoreSessionSnapshot();
             renderAll();
             if (restored) {
@@ -1287,126 +1241,180 @@
             }
         }
 
-        function selectClub(clubId) {
-            if (appState.activeClubId === clubId) return;
-            saveSessionSnapshot();
-            appState.activeClubId = clubId;
-            saveMembers(false);
-            syncActiveClubToWorkingState();
-            const restored = restoreSessionSnapshot();
-            renderAll();
-            const club = getActiveClub();
-            if (club) showToast(restored ? `🎾 [${club.name}] 직전 대진표를 불러왔습니다.` : `🎾 [${club.name}] 클럽으로 전환되었습니다.`);
-        }
-
-        function openAddClubModal() {
-            const modal = document.getElementById('add-club-modal');
-            const input = document.getElementById('new-club-name-input');
-            input.value = '';
-            modal.classList.remove('hidden');
-            setTimeout(() => input.focus(), 50);
-        }
-
-        function closeAddClubModal() {
-            document.getElementById('add-club-modal').classList.add('hidden');
-        }
-
-        function executeAddClub() {
-            const input = document.getElementById('new-club-name-input');
-            const name = input.value.trim();
-            if (!name) { showToast('새 클럽 이름을 입력해 주세요.'); return; }
-            if (appState.clubs.some(c => c.name === name)) { showToast('이미 같은 이름의 클럽이 있습니다.'); return; }
-            const newId = 'club_' + Date.now();
-            appState.clubs.push({ id: newId, name, members: [] });
-            appState.activeClubId = newId;
-            saveMembers(false);
-            syncActiveClubToWorkingState();
-            closeAddClubModal();
-            renderAll();
-            showToast(`✅ [${name}] 클럽이 추가되었습니다!`);
-        }
-
-        function renameCurrentClub() {
-            const club = getActiveClub();
-            if (!club) return;
-            const input = document.getElementById('edit-club-name-input');
-            const newName = input.value.trim();
-            if (!newName) { showToast('클럽 이름을 입력해 주세요.'); return; }
-            if (appState.clubs.some(c => c.id !== club.id && c.name === newName)) { showToast('이미 사용 중인 클럽 이름입니다.'); return; }
-            club.name = newName;
-            saveMembers(true);
-            showToast(`✅ 클럽 이름이 [${newName}](으)로 변경되었습니다.`);
-        }
-
-        function confirmDeleteCurrentClub() {
-            if (appState.clubs.length <= 1) { showToast('최소 1개의 클럽은 유지해야 합니다.'); return; }
-            document.getElementById('delete-club-confirm-bar').classList.remove('hidden');
-        }
-
-        function cancelDeleteCurrentClub() {
-            document.getElementById('delete-club-confirm-bar').classList.add('hidden');
-        }
-
-        function executeDeleteCurrentClub() {
-            if (appState.clubs.length <= 1) return;
-            const deletedClub = getActiveClub();
-            appState.clubs = appState.clubs.filter(c => c.id !== appState.activeClubId);
-            appState.activeClubId = appState.clubs[0].id;
-            saveMembers(false);
-            syncActiveClubToWorkingState();
-            renderAll();
-            showToast(`🗑️ [${deletedClub.name}] 클럽이 삭제되었습니다.`);
-        }
-
         function switchTab(tab) {
             document.getElementById('view-match').classList.toggle('hidden', tab !== 'match');
             document.getElementById('view-members').classList.toggle('hidden', tab !== 'members');
-            document.getElementById('view-tournament').classList.toggle('hidden', tab !== 'tournament');
 
-            const activeCls = 'py-3 text-xs sm:text-base font-black text-center border-b-4 border-[#FEE500] text-white bg-white/10 transition';
-            const inactiveCls = 'py-3 text-xs sm:text-base font-bold text-center border-b-4 border-transparent text-blue-100 hover:text-white transition';
+            const activeCls = 'py-3 text-sm sm:text-base font-black text-center border-b-4 border-[#FEE500] text-white bg-white/10 transition flex items-center justify-center';
+            const inactiveCls = 'py-3 text-sm sm:text-base font-bold text-center border-b-4 border-transparent text-blue-100 hover:text-white transition flex items-center justify-center';
 
             document.getElementById('tab-btn-match').className = tab === 'match' ? activeCls : inactiveCls;
             document.getElementById('tab-btn-members').className = tab === 'members' ? activeCls : inactiveCls;
-            document.getElementById('tab-btn-tournament').className = tab === 'tournament' ? activeCls : inactiveCls;
 
             renderAll();
-            if (tab === 'tournament') renderTournamentTab();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        function renderClubHeaderAndSwitcher() {
-            const club = getActiveClub();
-            const clubName = club ? club.name : '하남여성회';
-            document.getElementById('header-club-title').textContent = `${clubName} 테니스`;
-            document.getElementById('member-list-club-label').textContent = clubName;
-            const editInput = document.getElementById('edit-club-name-input');
-            if (editInput && document.activeElement !== editInput) editInput.value = clubName;
+        function openTournamentModal(mode) {
+            if (mode) tournamentMode = mode;
+            const activeCls = 'py-2.5 px-2 text-xs sm:text-sm font-black rounded-lg bg-white text-court shadow-2xs transition';
+            const inactiveCls = 'py-2.5 px-2 text-xs sm:text-sm font-bold rounded-lg text-slate-600 hover:text-slate-900 transition';
+            const btnReg = document.getElementById('tourn-mode-regular');
+            const btnCb = document.getElementById('tourn-mode-cb');
+            if (btnReg) btnReg.className = tournamentMode === 'regular' ? activeCls : inactiveCls;
+            if (btnCb) btnCb.className = tournamentMode === 'cb' ? activeCls : inactiveCls;
+            renderTournamentSavedList();
+            renderTournamentTab();
+            document.getElementById('tournament-modal').classList.remove('hidden');
+        }
 
-            const bar = document.getElementById('club-switcher-bar');
-            bar.innerHTML = '';
-            appState.clubs.forEach(c => {
-                const isActive = c.id === appState.activeClubId;
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.onclick = () => selectClub(c.id);
-                btn.className = `px-3 py-1.5 rounded-xl text-xs sm:text-sm font-black whitespace-nowrap transition btn-press shrink-0 ${
-                    isActive ? 'bg-[#FEE500] text-[#191919] shadow-xs' : 'bg-white/15 text-blue-50 hover:bg-white/25'
-                }`;
-                btn.textContent = `${c.name} (${c.members.length})`;
-                bar.appendChild(btn);
-            });
+        function closeTournamentModal() {
+            saveSessionSnapshot();
+            document.getElementById('tournament-modal').classList.add('hidden');
+        }
+
+        function getTournamentStorageKey() {
+            return `${MULTI_CLUB_STORAGE_KEY}_tournaments`;
+        }
+
+        function loadTournamentRecords() {
+            try {
+                const raw = localStorage.getItem(getTournamentStorageKey());
+                const arr = raw ? JSON.parse(raw) : [];
+                return Array.isArray(arr) ? arr : [];
+            } catch (e) {
+                return window._memoryTournamentRecords || [];
+            }
+        }
+
+        function persistTournamentRecords(list) {
+            window._memoryTournamentRecords = list;
+            try { localStorage.setItem(getTournamentStorageKey(), JSON.stringify(list)); } catch (e) {}
+        }
+
+        function toggleTournamentSaveDrawer() {
+            const drawer = document.getElementById('tournament-save-drawer');
+            if (!drawer) return;
+            const willOpen = drawer.classList.contains('hidden');
+            drawer.classList.toggle('hidden', !willOpen);
+            if (willOpen) renderTournamentSavedList();
+        }
+
+        function renderTournamentSavedList() {
+            const listEl = document.getElementById('tourn-saved-list');
+            const badgeEl = document.getElementById('tourn-saved-count-badge');
+            const records = loadTournamentRecords();
+            if (badgeEl) badgeEl.textContent = records.length;
+            if (!listEl) return;
+
+            if (records.length === 0) {
+                listEl.innerHTML = '<div class="text-[11px] text-slate-500 text-center py-3 bg-white rounded-lg border border-dashed border-blue-300">아직 저장된 월례대회·청백전 기록이 없습니다.</div>';
+                return;
+            }
+
+            listEl.innerHTML = records.map((rec, idx) => {
+                const typeBadge = rec.tournamentMode === 'cb'
+                    ? '<span class="bg-sky-100 text-sky-800 text-[10px] font-black px-1.5 py-0.5 rounded">청·백전</span>'
+                    : '<span class="bg-emerald-100 text-emerald-800 text-[10px] font-black px-1.5 py-0.5 rounded">월례·일반</span>';
+                return `
+                    <div class="bg-white border border-blue-200 rounded-lg p-2 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="text-xs font-black text-slate-900 flex items-center gap-1 truncate">${typeBadge} <span>${rec.title}</span></div>
+                            <div class="text-[10px] text-slate-500 font-bold mt-0.5">${rec.dateLabel} · ${rec.summaryText}</div>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button type="button" onclick="loadTournamentRecord(${idx})" class="bg-court text-white text-[11px] font-black px-2 py-1 rounded-md btn-press">불러오기</button>
+                            <button type="button" onclick="deleteTournamentRecord(${idx})" class="text-[11px] font-bold text-rose-500 hover:text-rose-700 px-1.5 py-1">삭제</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function saveTournamentRecord() {
+            const hasRegular = currentSchedule && currentSchedule.length > 0;
+            const hasCb = cbSchedule && cbSchedule.length > 0;
+            if (!hasRegular && !hasCb) {
+                showToast('저장할 대회 대진표나 청백전 기록이 없습니다.');
+                return;
+            }
+            const now = new Date();
+            const days = ['일', '월', '화', '수', '목', '금', '토'];
+            const dateLabel = `${now.getFullYear()}.${now.getMonth() + 1}.${now.getDate()}(${days[now.getDay()]})`;
+            const inputTitle = document.getElementById('tourn-save-title-input')?.value.trim();
+            const defaultTitle = tournamentMode === 'cb' ? `${now.getMonth() + 1}월 청·백팀 대항전` : `${now.getMonth() + 1}월 월례대회`;
+            const title = inputTitle || defaultTitle;
+
+            const summaryText = tournamentMode === 'cb'
+                ? `청백전 ${cbSchedule.length}R (참석 ${checkedAttendees.length}명)`
+                : `대진표 ${currentSchedule.length}R (참석 ${checkedAttendees.length}명)`;
+
+            const record = {
+                id: 'tourn_' + Date.now(),
+                title,
+                dateLabel,
+                summaryText,
+                tournamentMode,
+                checkedAttendees: [...checkedAttendees],
+                todayGuests: JSON.parse(JSON.stringify(todayGuests)),
+                injuredAttendees: Array.from(injuredAttendees),
+                attendanceScheduleMap: JSON.parse(JSON.stringify(attendanceScheduleMap)),
+                currentSchedule: JSON.parse(JSON.stringify(currentSchedule)),
+                cbTeamMap: JSON.parse(JSON.stringify(cbTeamMap)),
+                cbSchedule: JSON.parse(JSON.stringify(cbSchedule)),
+                cbCourtCount: document.getElementById('cb-court-count')?.value || '2',
+                cbRoundCount: document.getElementById('cb-round-count')?.value || '4'
+            };
+
+            const records = loadTournamentRecords();
+            records.unshift(record);
+            if (records.length > 15) records.length = 15;
+            persistTournamentRecords(records);
+            saveSessionSnapshot();
+
+            if (document.getElementById('tourn-save-title-input')) document.getElementById('tourn-save-title-input').value = '';
+            renderTournamentSavedList();
+            showToast(`💾 [${title}] 기록이 대회 저장함에 안전하게 보관되었습니다!`);
+        }
+
+        function loadTournamentRecord(idx) {
+            const records = loadTournamentRecords();
+            const rec = records[idx];
+            if (!rec) return;
+
+            checkedAttendees = Array.isArray(rec.checkedAttendees) ? [...rec.checkedAttendees] : [];
+            todayGuests = Array.isArray(rec.todayGuests) ? JSON.parse(JSON.stringify(rec.todayGuests)) : [];
+            injuredAttendees = new Set(Array.isArray(rec.injuredAttendees) ? rec.injuredAttendees : []);
+            attendanceScheduleMap = rec.attendanceScheduleMap ? JSON.parse(JSON.stringify(rec.attendanceScheduleMap)) : {};
+            currentSchedule = Array.isArray(rec.currentSchedule) ? JSON.parse(JSON.stringify(rec.currentSchedule)) : [];
+            cbTeamMap = rec.cbTeamMap ? JSON.parse(JSON.stringify(rec.cbTeamMap)) : {};
+            cbSchedule = Array.isArray(rec.cbSchedule) ? JSON.parse(JSON.stringify(rec.cbSchedule)) : [];
+            if (rec.cbCourtCount && document.getElementById('cb-court-count')) document.getElementById('cb-court-count').value = rec.cbCourtCount;
+            if (rec.cbRoundCount && document.getElementById('cb-round-count')) document.getElementById('cb-round-count').value = rec.cbRoundCount;
+
+            if (currentSchedule.length > 0) {
+                renderScheduleResult(getSummaryNamesFromSchedule());
+                document.getElementById('result-section')?.classList.remove('hidden');
+                document.getElementById('bottom-share-bar')?.classList.remove('hidden');
+            }
+            renderAll();
+            setTournamentMode(rec.tournamentMode || 'regular');
+            saveSessionSnapshot();
+            showToast(`📂 [${rec.title}] 대회 기록을 불러왔습니다!`);
+        }
+
+        function deleteTournamentRecord(idx) {
+            const records = loadTournamentRecords();
+            records.splice(idx, 1);
+            persistTournamentRecords(records);
+            renderTournamentSavedList();
+            showToast('선택한 대회 기록을 삭제했습니다.');
         }
 
         function renderAll() {
             if (!userExplicitlyCleared && (!Array.isArray(members) || members.length === 0)) {
-                const club = getActiveClub();
-                if (club && club.id === 'club_hanam') {
-                    members = JSON.parse(JSON.stringify(DEFAULT_MEMBERS));
-                    club.members = members;
-                }
+                members = JSON.parse(JSON.stringify(DEFAULT_MEMBERS));
             }
-            renderClubHeaderAndSwitcher();
             document.getElementById('header-total-members').textContent = members.length;
             renderAttendanceGrid();
             renderLateEarlyPanel();
@@ -1423,7 +1431,7 @@
             injuredAttendees.clear();
             attendanceScheduleMap = {};
             saveMembers(true);
-            showToast('✅ 하남여성회 기본 명단 27명(A조 13명, B조 14명)을 복원했습니다.');
+            showToast('✅ 하남여성회 기본 명단 27명(A조 13명, B조 14명)을 복원했습니다. (미선택 상태)');
         }
 
         function addTodayGuest() {
@@ -1469,8 +1477,7 @@
             if (injuredAttendees.has(name)) return '휴식·응원';
             const totalRounds = parseInt(document.getElementById('round-count')?.value || '4', 10);
             const info = attendanceScheduleMap[name] || { startRound: 1, endRound: 99 };
-            const s = info.startRound || 1;
-            const e = info.endRound || 99;
+            const s = info.startRound || 1, e = info.endRound || 99;
             const tags = [];
             if (s > 1) tags.push(`${s}R합류`);
             if (e < totalRounds) tags.push(`~${e}R`);
@@ -1509,7 +1516,7 @@
             const hintCountEl = document.getElementById('hint-selected-count');
             if (hintCountEl) hintCountEl.textContent = playableCount;
             const manageCountEl = document.getElementById('manage-selected-count');
-            if (manageCountEl) manageCountEl.textContent = injuredCount > 0 ? `${playableCount}명 (부상 ${injuredCount})` : `${totalSelected}명`;
+            if (manageCountEl) manageCountEl.textContent = injuredCount > 0 ? `${playableCount}명 (휴식 ${injuredCount})` : `${totalSelected}명`;
 
             const hasEnough = playableCount >= 4;
             document.getElementById('step2-match-settings').classList.toggle('hidden', !hasEnough);
@@ -1566,10 +1573,7 @@
                     ${timeTag && !isRestingOnly ? `<span class="bg-amber-500 text-white text-[10px] font-black px-1.5 py-0.5 rounded leading-none">${timeTag}</span>` : ''}
                 `;
                 selectBtn.onclick = () => {
-                    if (isRestingOnly) {
-                        toggleInjuredStatus(m.name);
-                        return;
-                    }
+                    if (isRestingOnly) { toggleInjuredStatus(m.name); return; }
                     const idx = arrivalOrderList.indexOf(m.name);
                     if (idx !== -1) arrivalOrderList.splice(idx, 1);
                     else arrivalOrderList.push(m.name);
@@ -1726,25 +1730,15 @@
             const num = parseInt(val, 10);
             const roundSelect = document.getElementById('round-count');
             const curTotal = parseInt(roundSelect?.value || '4', 10);
-            if (!attendanceScheduleMap[name]) {
-                attendanceScheduleMap[name] = { startRound: 1, endRound: 99 };
-            }
+            if (!attendanceScheduleMap[name]) attendanceScheduleMap[name] = { startRound: 1, endRound: 99 };
             if (type === 'start') {
                 attendanceScheduleMap[name].startRound = num;
-                if (roundSelect && num > curTotal && num <= 8) {
-                    roundSelect.value = String(num);
-                }
-                if (attendanceScheduleMap[name].endRound < num) {
-                    attendanceScheduleMap[name].endRound = 99;
-                }
+                if (roundSelect && num > curTotal && num <= 8) roundSelect.value = String(num);
+                if (attendanceScheduleMap[name].endRound < num) attendanceScheduleMap[name].endRound = 99;
             } else {
                 attendanceScheduleMap[name].endRound = num;
-                if (roundSelect && num < 99 && num >= curTotal && num < 8) {
-                    roundSelect.value = String(num + 1);
-                }
-                if (num < attendanceScheduleMap[name].startRound) {
-                    attendanceScheduleMap[name].startRound = num;
-                }
+                if (roundSelect && num < 99 && num >= curTotal && num < 8) roundSelect.value = String(num + 1);
+                if (num < attendanceScheduleMap[name].startRound) attendanceScheduleMap[name].startRound = num;
             }
             renderAll();
         }
@@ -1778,10 +1772,7 @@
 
         function clearMemberSearch() {
             const input = document.getElementById('member-search-input');
-            if (input) {
-                input.value = '';
-                input.focus();
-            }
+            if (input) { input.value = ''; input.focus(); }
             renderMemberManageList();
         }
 
@@ -1795,15 +1786,37 @@
             if (!list) return;
             list.innerHTML = '';
 
+            const summaryChips = document.getElementById('manage-selected-chips');
+            const summaryCount = document.getElementById('manage-selected-chip-count');
+            if (summaryCount) summaryCount.textContent = checkedAttendees.length;
+            if (summaryChips) {
+                if (checkedAttendees.length === 0) {
+                    summaryChips.innerHTML = '<span class="text-xs text-slate-400 font-medium">아래 명단에서 오늘 참석할 회원을 터치해 주세요</span>';
+                } else {
+                    const poolMap = new Map(getAllRosterPool().map(p => [p.name, p]));
+                    summaryChips.innerHTML = checkedAttendees.map(name => {
+                        const info = poolMap.get(name);
+                        const isGuest = info?.isGuest;
+                        const grp = info?.group || getMemberGroup(name);
+                        const chipCls = isGuest
+                            ? 'bg-emerald-50 border-emerald-300 text-emerald-900'
+                            : (grp === 'A' ? 'bg-sky-50 border-sky-300 text-sky-900' : 'bg-amber-50 border-amber-300 text-amber-950');
+                        return `<button type="button" onclick="toggleMemberAttendanceFromList('${name}')" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-xs font-extrabold transition btn-press ${chipCls}">
+                            <span>${name}</span>
+                            <span class="text-[10px] opacity-75">(${isGuest ? '게' : grp})</span>
+                            <span class="text-[10px] opacity-60 ml-0.5">✕</span>
+                        </button>`;
+                    }).join('');
+                }
+            }
+
             const searchInput = document.getElementById('member-search-input');
             const clearBtn = document.getElementById('member-search-clear');
             const sortBtn = document.getElementById('member-sort-toggle-btn');
             const query = searchInput ? searchInput.value.trim() : '';
 
             if (clearBtn) clearBtn.classList.toggle('hidden', query.length === 0);
-            if (sortBtn) {
-                sortBtn.textContent = memberSortMode === 'ALPHA' ? '🔤 전체 가나다' : '🔵🟡 A·B조별';
-            }
+            if (sortBtn) sortBtn.textContent = memberSortMode === 'ALPHA' ? '🔤 전체 가나다' : '🔵🟡 A·B조별';
 
             if (members.length === 0) {
                 list.innerHTML = '<p class="text-center text-sm text-slate-500 py-6">등록된 회원이 없습니다.</p>';
@@ -1811,9 +1824,7 @@
             }
 
             let indexed = members.map((m, idx) => ({ ...m, origIdx: idx }));
-            if (query) {
-                indexed = indexed.filter(m => m.name.includes(query));
-            }
+            if (query) indexed = indexed.filter(m => m.name.includes(query));
             if (indexed.length === 0) {
                 list.innerHTML = `<p class="text-center text-sm text-slate-500 py-6">'${query}' 검색 결과가 없습니다.</p>`;
                 return;
@@ -1843,7 +1854,6 @@
             if (memberSortMode === 'GROUP_ALPHA') {
                 const groupA = indexed.filter(m => m.group === 'A').sort((a, b) => a.name.localeCompare(b.name, 'ko'));
                 const groupB = indexed.filter(m => m.group === 'B').sort((a, b) => a.name.localeCompare(b.name, 'ko'));
-
                 if (groupA.length > 0) {
                     const hdrA = document.createElement('div');
                     hdrA.className = 'py-2 px-2 bg-sky-50/90 text-xs font-black text-sky-800 rounded-lg mt-1 mb-1';
@@ -2118,10 +2128,8 @@
                         const justJoinedA = (startA === roundNum && roundNum > 1);
                         const justJoinedB = (startB === roundNum && roundNum > 1);
 
-                        // 1순위: 방금 합류한 늦참자는 합류 라운드 즉시 투입
                         if (justJoinedA !== justJoinedB) return justJoinedA ? -1 : 1;
 
-                        // 2순위: 조퇴자(귀가 전) 및 늦참자(합류 후)는 머무는 시간 동안 최대한 안 쉬고 많이 배정
                         const aAvailSpan = Math.max(1, endA - startA + 1);
                         const bAvailSpan = Math.max(1, endB - startB + 1);
                         const aRestedCount = (roundNum - startA) - playCount[a.name];
@@ -2131,12 +2139,10 @@
                         const bTimeLimited = (isEarlyB || isLateB) && bRestedCount === 0 && playCount[b.name] < bAvailSpan;
                         if (aTimeLimited !== bTimeLimited) return aTimeLimited ? -1 : 1;
 
-                        // 3순위: 직전 라운드 휴식자 우선 (연속 휴식 방지)
                         const aRestedPrev = (lastRestRound[a.name] === r - 1) ? 0 : 1;
                         const bRestedPrev = (lastRestRound[b.name] === r - 1) ? 0 : 1;
                         if (aRestedPrev !== bRestedPrev) return aRestedPrev - bRestedPrev;
 
-                        // 4순위: 게스트 우선 배정 & 누적 게임 수 적은 순
                         const aGuestBoost = a.isGuest ? 0 : 1;
                         const bGuestBoost = b.isGuest ? 0 : 1;
                         if (aGuestBoost !== bGuestBoost && playCount[a.name] <= playCount[b.name]) return aGuestBoost - bGuestBoost;
@@ -2212,13 +2218,9 @@
         }
 
         function appendNextFourRounds() {
-            if (!currentSchedule || currentSchedule.length === 0) {
-                generateSchedule(false);
-                return;
-            }
+            if (!currentSchedule || currentSchedule.length === 0) { generateSchedule(false); return; }
             const curLen = currentSchedule.length;
-            const addCount = 4;
-            const newTotal = curLen + addCount;
+            const newTotal = curLen + 4;
             const roundSelect = document.getElementById('round-count');
             if (roundSelect) {
                 if (!Array.from(roundSelect.options).some(o => parseInt(o.value, 10) === newTotal)) {
@@ -2230,9 +2232,7 @@
                 roundSelect.value = String(newTotal);
             }
             for (let i = 0; i < curLen; i++) {
-                if (currentSchedule[i] && currentSchedule[i].courts.length > 0) {
-                    lockedRoundsSet.add(i);
-                }
+                if (currentSchedule[i] && currentSchedule[i].courts.length > 0) lockedRoundsSet.add(i);
             }
             generateSchedule(true);
             showToast(`➕ 기존 ${curLen}R 기록을 이어받아 ${curLen + 1}R~${newTotal}R을 추가로 생성했습니다!`);
@@ -2459,14 +2459,8 @@
             showToast(`🔄 [${targetName}] 선수로 교체되었습니다.${swappedNote}`);
         }
 
-        // ==========================================
-        // 5-1B. 대진표 내 뒤늦은 합류자 추가
-        // ==========================================
         function openLateJoinModal() {
-            if (!currentSchedule || currentSchedule.length === 0) {
-                showToast('먼저 대진표를 생성해 주세요.');
-                return;
-            }
+            if (!currentSchedule || currentSchedule.length === 0) { showToast('먼저 대진표를 생성해 주세요.'); return; }
             const nameInput = document.getElementById('late-join-name-input');
             const groupSelect = document.getElementById('late-join-group-select');
             const roundSelect = document.getElementById('late-join-start-round');
@@ -2496,13 +2490,10 @@
                     </button>
                 `).join('');
             }
-
             document.getElementById('late-join-modal').classList.remove('hidden');
         }
 
-        function closeLateJoinModal() {
-            document.getElementById('late-join-modal').classList.add('hidden');
-        }
+        function closeLateJoinModal() { document.getElementById('late-join-modal').classList.add('hidden'); }
 
         function selectUnattendedForLateJoin(name, group) {
             document.getElementById('late-join-name-input').value = name;
@@ -2513,30 +2504,16 @@
             const name = document.getElementById('late-join-name-input').value.trim();
             const group = document.getElementById('late-join-group-select').value;
             const startRound = parseInt(document.getElementById('late-join-start-round').value, 10) || 1;
-
-            if (!name) {
-                showToast('합류할 분의 성함을 선택하거나 입력해 주세요.');
-                return;
-            }
+            if (!name) { showToast('합류할 분의 성함을 선택하거나 입력해 주세요.'); return; }
 
             const isExistingMember = members.some(m => m.name === name);
             const isExistingGuest = todayGuests.some(g => g.name === name);
+            if (checkedAttendees.includes(name) && !injuredAttendees.has(name)) { showToast('이미 참석 명단에 포함된 선수입니다.'); return; }
 
-            if (checkedAttendees.includes(name) && !injuredAttendees.has(name)) {
-                showToast(`이미 참석 명단에 포함된 선수입니다.`);
-                return;
-            }
-
-            if (!isExistingMember && !isExistingGuest) {
-                todayGuests.push({ name, group });
-            }
-            if (!checkedAttendees.includes(name)) {
-                checkedAttendees.push(name);
-            }
+            if (!isExistingMember && !isExistingGuest) todayGuests.push({ name, group });
+            if (!checkedAttendees.includes(name)) checkedAttendees.push(name);
             injuredAttendees.delete(name);
-            if (!arrivalOrderList.includes(name)) {
-                arrivalOrderList.push(name);
-            }
+            if (!arrivalOrderList.includes(name)) arrivalOrderList.push(name);
             attendanceScheduleMap[name] = { startRound, endRound: 99 };
 
             closeLateJoinModal();
@@ -2544,9 +2521,7 @@
 
             if (autoReassignFromStartRound) {
                 for (let rIdx = 0; rIdx < startRound - 1; rIdx++) {
-                    if (currentSchedule[rIdx] && currentSchedule[rIdx].courts.length > 0) {
-                        lockedRoundsSet.add(rIdx);
-                    }
+                    if (currentSchedule[rIdx] && currentSchedule[rIdx].courts.length > 0) lockedRoundsSet.add(rIdx);
                 }
                 for (let rIdx = startRound - 1; rIdx < currentSchedule.length; rIdx++) {
                     lockedRoundsSet.delete(rIdx);
@@ -2554,13 +2529,11 @@
                 generateSchedule(true);
                 showToast(`➕ [${name}]님 ${startRound}R부터 합류 반영! 앞 라운드는 유지하고 재배정했습니다.`);
             } else {
-                currentSchedule.forEach((rd, idx) => {
+                currentSchedule.forEach(rd => {
                     if (rd.roundNum >= startRound) {
                         const playing = new Set();
                         rd.courts.forEach(ct => [...ct.team1, ...ct.team2].forEach(n => playing.add(n)));
-                        if (!playing.has(name) && !rd.resting.includes(name)) {
-                            rd.resting.push(name);
-                        }
+                        if (!playing.has(name) && !rd.resting.includes(name)) rd.resting.push(name);
                         if (rd.roundNum === startRound && startRound > 1) {
                             if (!rd.newlyJoined) rd.newlyJoined = [];
                             if (!rd.newlyJoined.includes(name)) rd.newlyJoined.push(name);
@@ -2573,7 +2546,147 @@
             }
         }
 
-        // 대회·스코어 & 청백전 로직
+        function openEarlyLeaveModal() {
+            if (!currentSchedule || currentSchedule.length === 0) { showToast('먼저 대진표를 생성해 주세요.'); return; }
+            const chipsBox = document.getElementById('early-leave-player-chips');
+            const roundSelect = document.getElementById('early-leave-end-round');
+            const hiddenInput = document.getElementById('early-leave-selected-name');
+            const activePlayers = checkedAttendees.filter(n => !injuredAttendees.has(n)).sort((a, b) => a.localeCompare(b, 'ko'));
+            if (activePlayers.length === 0) { showToast('현재 출전 중인 선수가 없습니다.'); return; }
+            hiddenInput.value = '';
+            const totalRounds = currentSchedule.length;
+            let rOpts = `<option value="0">지금 즉시 귀가 (1라운드부터 모두 제외)</option>`;
+            const defaultEnd = totalRounds >= 2 ? Math.min(2, totalRounds - 1) : 1;
+            for (let r = 1; r < totalRounds; r++) {
+                rOpts += `<option value="${r}" ${r === defaultEnd ? 'selected' : ''}>제 ${r} 라운드까지 출전 (${r + 1}R부터 제외)</option>`;
+            }
+            roundSelect.innerHTML = rOpts;
+            chipsBox.innerHTML = activePlayers.map(name => {
+                const grp = getMemberGroup(name);
+                const tag = getPlayerTimeTag(name);
+                return `<button type="button" data-player-name="${name}" onclick="selectPlayerForEarlyLeave('${name}')" class="early-leave-chip px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-rose-500 text-xs font-extrabold text-slate-800 transition btn-press">${name}(${grp})${tag ? ` · ${tag}` : ''}</button>`;
+            }).join('');
+            document.getElementById('early-leave-modal').classList.remove('hidden');
+        }
+
+        function closeEarlyLeaveModal() { document.getElementById('early-leave-modal').classList.add('hidden'); }
+
+        function selectPlayerForEarlyLeave(name) {
+            document.getElementById('early-leave-selected-name').value = name;
+            document.querySelectorAll('.early-leave-chip').forEach(btn => {
+                const isSelected = btn.getAttribute('data-player-name') === name;
+                btn.className = `early-leave-chip px-2.5 py-1.5 rounded-lg border text-xs font-extrabold transition btn-press ${
+                    isSelected ? 'bg-rose-600 text-white border-rose-600 shadow-2xs' : 'bg-white border-slate-300 hover:border-rose-500 text-slate-800'
+                }`;
+            });
+        }
+
+        function applyEarlyLeave() {
+            const name = document.getElementById('early-leave-selected-name').value.trim();
+            const endRound = parseInt(document.getElementById('early-leave-end-round').value, 10);
+            if (!name) { showToast('먼저 귀가하실 분을 터치해 선택해 주세요.'); return; }
+            if (!attendanceScheduleMap[name]) attendanceScheduleMap[name] = { startRound: 1, endRound: 99 };
+            if (endRound === 0) {
+                injuredAttendees.add(name);
+                arrivalOrderList = arrivalOrderList.filter(n => n !== name);
+                lockedRoundsSet.clear();
+                closeEarlyLeaveModal();
+                renderAll();
+                generateSchedule(false);
+                showToast(`👋 [${name}]님 즉시 귀가 반영! 전체 대진표를 다시 짰습니다.`);
+                return;
+            }
+            attendanceScheduleMap[name].endRound = endRound;
+            if ((attendanceScheduleMap[name].startRound || 1) > endRound) attendanceScheduleMap[name].startRound = 1;
+            for (let rIdx = 0; rIdx < endRound; rIdx++) {
+                if (currentSchedule[rIdx] && currentSchedule[rIdx].courts.length > 0) lockedRoundsSet.add(rIdx);
+            }
+            for (let rIdx = endRound; rIdx < currentSchedule.length; rIdx++) {
+                lockedRoundsSet.delete(rIdx);
+            }
+            closeEarlyLeaveModal();
+            renderAll();
+            generateSchedule(true);
+            showToast(`👋 [${name}]님 ${endRound}R까지 유지 · ${endRound + 1}R부터 제외하고 재배정했습니다!`);
+        }
+
+        function openScheduleAdjustModal() {
+            if (!currentSchedule || currentSchedule.length === 0) { showToast('먼저 대진표를 생성해 주세요.'); return; }
+            const listEl = document.getElementById('schedule-adjust-list');
+            const totalRounds = currentSchedule.length;
+            const allPool = getAllRosterPool();
+            const attendees = allPool.filter(m => checkedAttendees.includes(m.name));
+
+            listEl.innerHTML = attendees.map(m => {
+                const info = attendanceScheduleMap[m.name] || { startRound: 1, endRound: 99 };
+                const isRest = injuredAttendees.has(m.name);
+                const s = isRest ? 0 : (info.startRound || 1);
+                const e = isRest ? 0 : (info.endRound || 99);
+                const hasCustom = isRest || s > 1 || e < totalRounds;
+
+                let startOpts = `<option value="1" ${s === 1 && !isRest ? 'selected' : ''}>1R(정시)</option>`;
+                for (let r = 2; r <= totalRounds; r++) {
+                    startOpts += `<option value="${r}" ${s === r ? 'selected' : ''}>${r}R합류</option>`;
+                }
+                let endOpts = `<option value="99" ${e >= totalRounds && !isRest ? 'selected' : ''}>끝까지</option>`;
+                for (let r = 1; r < totalRounds; r++) {
+                    endOpts += `<option value="${r}" ${e === r ? 'selected' : ''}>~${r}R조퇴</option>`;
+                }
+                endOpts += `<option value="0" ${isRest ? 'selected' : ''}>휴식(불참)</option>`;
+
+                return `
+                    <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border ${hasCustom ? 'bg-amber-50 border-amber-300' : 'bg-slate-50 border-slate-200'}">
+                        <span class="text-sm font-extrabold text-slate-900 truncate">${m.name} <span class="text-xs text-slate-500">(${m.group})</span></span>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <select data-adj-name="${m.name}" data-adj-type="start" class="text-xs font-bold border border-slate-300 rounded-lg px-1.5 py-1.5 bg-white">${startOpts}</select>
+                            <select data-adj-name="${m.name}" data-adj-type="end" class="text-xs font-bold border border-slate-300 rounded-lg px-1.5 py-1.5 bg-white">${endOpts}</select>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('schedule-adjust-modal').classList.remove('hidden');
+        }
+
+        function closeScheduleAdjustModal() { document.getElementById('schedule-adjust-modal').classList.add('hidden'); }
+
+        function applyScheduleAdjustments() {
+            let earliestChangedRound = currentSchedule.length + 1;
+            document.querySelectorAll('#schedule-adjust-list select[data-adj-name]').forEach(sel => {
+                const name = sel.getAttribute('data-adj-name');
+                const type = sel.getAttribute('data-adj-type');
+                const val = parseInt(sel.value, 10);
+                if (!attendanceScheduleMap[name]) attendanceScheduleMap[name] = { startRound: 1, endRound: 99 };
+                const prev = { ...attendanceScheduleMap[name], rest: injuredAttendees.has(name) };
+
+                if (type === 'start') {
+                    attendanceScheduleMap[name].startRound = val;
+                    if (prev.startRound !== val) earliestChangedRound = Math.min(earliestChangedRound, Math.min(prev.startRound, val));
+                } else {
+                    if (val === 0) {
+                        injuredAttendees.add(name);
+                        earliestChangedRound = 1;
+                    } else {
+                        injuredAttendees.delete(name);
+                        attendanceScheduleMap[name].endRound = val;
+                        if (prev.endRound !== val) earliestChangedRound = Math.min(earliestChangedRound, Math.min(prev.endRound, val) + 1);
+                    }
+                }
+            });
+
+            const lockUntil = Math.max(0, Math.min(currentSchedule.length, earliestChangedRound - 1));
+            for (let rIdx = 0; rIdx < lockUntil; rIdx++) {
+                if (currentSchedule[rIdx] && currentSchedule[rIdx].courts.length > 0) lockedRoundsSet.add(rIdx);
+            }
+            for (let rIdx = lockUntil; rIdx < currentSchedule.length; rIdx++) {
+                lockedRoundsSet.delete(rIdx);
+            }
+
+            closeScheduleAdjustModal();
+            renderAll();
+            generateSchedule(true);
+            showToast(`⏰ 변경된 일정을 반영해 ${lockUntil + 1}R부터 자동으로 다시 짰습니다!`);
+        }
+
         function setTournamentMode(mode) {
             tournamentMode = mode;
             const activeCls = 'py-2.5 px-2 text-xs sm:text-sm font-black rounded-lg bg-white text-court shadow-2xs transition';
@@ -2658,10 +2771,7 @@
             const rounds = parseInt(document.getElementById('cb-round-count')?.value || '4', 10);
             const activeCourts = Math.min(maxCourts, Math.floor(bluePool.length / 2), Math.floor(whitePool.length / 2));
 
-            if (activeCourts < 1) {
-                showToast('각 팀에 최소 2명 이상 필요합니다.');
-                return;
-            }
+            if (activeCourts < 1) { showToast('각 팀에 최소 2명 이상 필요합니다.'); return; }
 
             const playCount = {}, lastRest = {}, partnerHist = {};
             playable.forEach(n => { playCount[n] = 0; lastRest[n] = -1; partnerHist[n] = new Set(); });
@@ -2700,20 +2810,9 @@
                 const wRes = pickTeamPairs(whitePool);
                 const courts = [];
                 for (let c = 0; c < activeCourts; c++) {
-                    courts.push({
-                        courtNum: c + 1,
-                        team1: bRes.pairs[c],
-                        team2: wRes.pairs[c],
-                        score1: '',
-                        score2: ''
-                    });
+                    courts.push({ courtNum: c + 1, team1: bRes.pairs[c], team2: wRes.pairs[c], score1: '', score2: '' });
                 }
-                newCbSchedule.push({
-                    roundNum: r + 1,
-                    courts,
-                    restingBlue: bRes.resting,
-                    restingWhite: wRes.resting
-                });
+                newCbSchedule.push({ roundNum: r + 1, courts, restingBlue: bRes.resting, restingWhite: wRes.resting });
             }
 
             cbSchedule = newCbSchedule;
@@ -2731,8 +2830,6 @@
 
         function copyCheongBaekForKakao() {
             if (!cbSchedule || cbSchedule.length === 0) { showToast('먼저 청백전 대진표를 생성해 주세요.'); return; }
-            const club = getActiveClub();
-            const clubName = club ? club.name : '하남여성회';
             let bWin = 0, wWin = 0, draw = 0, bGf = 0, wGf = 0;
             cbSchedule.forEach(rd => rd.courts.forEach(ct => {
                 if (ct.score1 !== '' && ct.score2 !== '') {
@@ -2746,7 +2843,7 @@
             const wRec = draw > 0 ? `${wWin}승 ${draw}무 ${bWin}패` : `${wWin}승 ${bWin}패`;
 
             const lines = [
-                `🚩 [${clubName} 청·백팀 대항전 결과]`,
+                `🚩 [${CLUB_NAME} 청·백팀 대항전 결과]`,
                 `🔵 청팀 ${bRec} (득실 ${bDiff > 0 ? '+' + bDiff : bDiff})  VS  ⚪ 백팀 ${wRec} (득실 ${wDiff > 0 ? '+' + wDiff : wDiff})`,
                 ''
             ];
@@ -2777,10 +2874,8 @@
 
             const bluePlayers = playable.filter(n => cbTeamMap[n] === 'blue');
             const whitePlayers = playable.filter(n => cbTeamMap[n] === 'white');
-            const blueCountEl = document.getElementById('cb-blue-count');
-            const whiteCountEl = document.getElementById('cb-white-count');
-            if (blueCountEl) blueCountEl.textContent = bluePlayers.length;
-            if (whiteCountEl) whiteCountEl.textContent = whitePlayers.length;
+            document.getElementById('cb-blue-count').textContent = bluePlayers.length;
+            document.getElementById('cb-white-count').textContent = whitePlayers.length;
             document.getElementById('cb-blue-list').innerHTML = bluePlayers.map(n => `
                 <button type="button" onclick="toggleCheongBaekPlayer('${n}')" class="px-2.5 py-1 rounded-lg bg-white border border-sky-300 text-xs font-extrabold text-sky-950 shadow-2xs btn-press">${n} <span class="text-[10px] text-sky-600">(${getMemberGroup(n)})</span></button>
             `).join('');
@@ -2901,10 +2996,8 @@
                 card.className = 'rounded-2xl border border-slate-200 overflow-hidden bg-slate-50/70';
                 const rowsHtml = rd.courts.map((ct, cIdx) => {
                     const hasScore = ct.score1 !== '' && ct.score2 !== '';
-                    const s1 = hasScore ? parseInt(ct.score1, 10) : null;
-                    const s2 = hasScore ? parseInt(ct.score2, 10) : null;
-                    const t1Win = hasScore && s1 > s2;
-                    const t2Win = hasScore && s2 > s1;
+                    const s1 = hasScore ? parseInt(ct.score1, 10) : null, s2 = hasScore ? parseInt(ct.score2, 10) : null;
+                    const t1Win = hasScore && s1 > s2, t2Win = hasScore && s2 > s1;
 
                     return `
                         <div class="bg-white rounded-xl p-2.5 border border-slate-200 flex items-center justify-between gap-2">
@@ -3119,41 +3212,14 @@
         function copyStandingsForKakao() {
             const ranked = computeRankedList();
             if (ranked.length === 0) { showToast('복사할 순위 데이터가 없습니다.'); return; }
-            const club = getActiveClub();
-            const clubName = club ? club.name : '하남여성회';
             const modeTitle = standingsMode === 'individual' ? '개인 순위' : '복식 페어 순위';
-            const lines = [`🏆 [${clubName} 대회 ${modeTitle}]`, ''];
+            const lines = [`🏆 [${CLUB_NAME} 대회 ${modeTitle}]`, ''];
             ranked.forEach((r, i) => {
                 const diff = r.gf - r.ga;
                 const diffStr = diff > 0 ? `+${diff}` : `${diff}`;
                 lines.push(`${i + 1}위. ${r.label} — 승점 ${r.pts}점 (${r.win}승 ${r.draw}무 ${r.loss}패 / 득실 ${diffStr})`);
             });
             copyToClipboard(lines.join('\n'), '📋 대회 순위표가 복사되었습니다! 카톡방에 붙여넣기 하세요.');
-        }
-
-        function copyForKakao() {
-            if (!currentSchedule || currentSchedule.length === 0) { showToast('먼저 대진표를 생성해주세요.'); return; }
-            const club = getActiveClub();
-            const clubName = club ? club.name : '하남여성회';
-            const today = new Date();
-            const dateStr = `${today.getMonth() + 1}월 ${today.getDate()}일`;
-            const lines = [`🎾 [${clubName} 테니스 대진표] (${dateStr})`, ''];
-            const fmtName = (n) => isGuestPlayer(n) ? `${n}(게스트)` : n;
-
-            currentSchedule.forEach(rd => {
-                if (rd.courts.length === 0) return;
-                const joinNote = rd.newlyJoined && rd.newlyJoined.length > 0 ? ` (${rd.newlyJoined.join(', ')} 합류)` : '';
-                lines.push(`■ ${rd.roundNum}라운드${joinNote}`);
-                rd.courts.forEach(ct => {
-                    const hasScore = ct.score1 !== '' && ct.score2 !== '' && ct.score1 !== undefined && ct.score2 !== undefined;
-                    const mid = hasScore ? `  ${ct.score1} : ${ct.score2}  ` : '  vs  ';
-                    lines.push(`  ${ct.courtNum}코트 : ${fmtName(ct.team1[0])}·${fmtName(ct.team1[1])}${mid}${fmtName(ct.team2[0])}·${fmtName(ct.team2[1])}`);
-                });
-                if (rd.resting.length > 0) lines.push(`  (휴식: ${rd.resting.map(fmtName).join(', ')})`);
-                lines.push('');
-            });
-            lines.push('즐겁고 안전한 테니스 되세요! 😊');
-            copyToClipboard(lines.join('\n').trim(), '📋 카톡 공유용 대진표가 복사되었습니다! 단톡방에 붙여넣기 하세요.');
         }
 
         let latestScheduleDataUrl = '';
@@ -3295,8 +3361,6 @@
             const ctx = canvas.getContext('2d');
             const scale = 2, logicalW = 800;
 
-            const club = getActiveClub();
-            const clubName = club ? club.name : '하남여성회';
             const now = new Date();
             const days = ['일', '월', '화', '수', '목', '금', '토'];
             const dateLabel = `${now.getFullYear()}년 ${now.getMonth() + 1}월 ${now.getDate()}일 (${days[now.getDay()]})`;
@@ -3311,7 +3375,7 @@
                 rangeSuffix = '_후반부5R이후';
             }
             const validRounds = filteredRounds.length > 0 ? filteredRounds : currentSchedule.filter(rd => rd.courts.length > 0);
-            latestScheduleFilename = `${clubName}_대진표${rangeSuffix}_${now.getMonth() + 1}월${now.getDate()}일.png`;
+            latestScheduleFilename = `${CLUB_NAME}_대진표${rangeSuffix}_${now.getMonth() + 1}월${now.getDate()}일.png`;
             const fmtCanvasName = (n) => isGuestPlayer(n) ? `${n}(게)` : n;
 
             const headerH = 182, topPad = 28, bottomPad = 68, roundGap = 24, roundHeaderH = 58, courtRowH = 78, courtGap = 13, restRowH = 56;
@@ -3358,7 +3422,7 @@
 
             ctx.fillStyle = '#FFFFFF';
             ctx.font = '900 38px "Noto Sans KR", sans-serif';
-            ctx.fillText(`${clubName} 테니스 대진표`, logicalW / 2 + 24, 78);
+            ctx.fillText(`${CLUB_NAME} 테니스 대진표`, logicalW / 2 + 24, 78);
 
             ctx.fillStyle = 'rgba(255, 255, 255, 0.16)';
             drawRoundedRect(ctx, logicalW / 2 - 146, 118, 340, 38, 19);
@@ -3501,7 +3565,7 @@
             ctx.fillStyle = '#11224E';
             ctx.textAlign = 'center';
             ctx.font = '800 17px "Noto Sans KR", sans-serif';
-            ctx.fillText(`즐겁고 안전한 테니스 되세요! 🎾 ${clubName} 테니스 클럽`, logicalW / 2, totalH - 34);
+            ctx.fillText(`즐겁고 안전한 테니스 되세요! 🎾 ${CLUB_NAME} 테니스 클럽`, logicalW / 2, totalH - 34);
 
             latestScheduleDataUrl = canvas.toDataURL('image/png');
             document.getElementById('generated-schedule-img').src = latestScheduleDataUrl;
@@ -3512,11 +3576,8 @@
             const hasSecondHalf = currentSchedule.some(rd => rd.roundNum >= 5 && rd.courts.length > 0);
             const rangeBar = document.getElementById('image-range-selector-bar');
             if (rangeBar) rangeBar.classList.toggle('hidden', !hasSecondHalf);
-            if (!hasSecondHalf) {
-                currentImageRange = 'all';
-            } else if (currentImageRange === 'all') {
-                currentImageRange = 'second';
-            }
+            if (!hasSecondHalf) currentImageRange = 'all';
+            else if (currentImageRange === 'all') currentImageRange = 'second';
             setImageRenderRange(currentImageRange);
             document.getElementById('image-preview-modal').classList.remove('hidden');
         }
@@ -3536,18 +3597,15 @@
 
         async function shareScheduleImage() {
             if (!latestScheduleDataUrl) return;
-            const club = getActiveClub();
-            const clubName = club ? club.name : '하남여성회';
             try {
                 const response = await fetch(latestScheduleDataUrl);
                 const blob = await response.blob();
                 const file = new File([blob], latestScheduleFilename, { type: 'image/png' });
-
                 if (navigator.canShare && navigator.canShare({ files: [file] })) {
                     await navigator.share({
                         files: [file],
-                        title: `${clubName} 테니스 대진표`,
-                        text: `오늘의 ${clubName} 테니스 대진표입니다.`
+                        title: `${CLUB_NAME} 테니스 대진표`,
+                        text: `오늘의 ${CLUB_NAME} 테니스 대진표입니다.`
                     });
                     return;
                 }
@@ -3559,10 +3617,7 @@
         }
 
         async function shareScheduleImageDirect() {
-            if (!currentSchedule || currentSchedule.length === 0) {
-                showToast('먼저 대진표를 생성해주세요.');
-                return;
-            }
+            if (!currentSchedule || currentSchedule.length === 0) { showToast('먼저 대진표를 생성해주세요.'); return; }
             renderScheduleToCanvas();
             await shareScheduleImage();
         }
@@ -3588,29 +3643,18 @@
 
         function setupWebAppIconsAndManifest() {
             try {
-                const club = getActiveClub();
-                const clubName = club ? club.name : '하남여성회';
                 const iconUrl = generateClubAppIconDataUrl();
-
                 let appleIcon = document.querySelector('link[rel="apple-touch-icon"]');
-                if (!appleIcon) {
-                    appleIcon = document.createElement('link');
-                    appleIcon.rel = 'apple-touch-icon';
-                    document.head.appendChild(appleIcon);
-                }
+                if (!appleIcon) { appleIcon = document.createElement('link'); appleIcon.rel = 'apple-touch-icon'; document.head.appendChild(appleIcon); }
                 appleIcon.href = iconUrl;
 
                 let stdIcon = document.querySelector('link[rel="icon"]');
-                if (!stdIcon) {
-                    stdIcon = document.createElement('link');
-                    stdIcon.rel = 'icon';
-                    document.head.appendChild(stdIcon);
-                }
+                if (!stdIcon) { stdIcon = document.createElement('link'); stdIcon.rel = 'icon'; document.head.appendChild(stdIcon); }
                 stdIcon.href = iconUrl;
 
                 const manifestObj = {
-                    name: `${clubName} 테니스 대진표`,
-                    short_name: `${clubName} 테니스`,
+                    name: `${CLUB_NAME} 테니스 대진표`,
+                    short_name: `${CLUB_NAME} 테니스`,
                     start_url: location.href,
                     display: 'standalone',
                     background_color: '#11224E',
@@ -3620,11 +3664,7 @@
                 const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
                 const manifestUrl = URL.createObjectURL(manifestBlob);
                 let manifestLink = document.querySelector('link[rel="manifest"]');
-                if (!manifestLink) {
-                    manifestLink = document.createElement('link');
-                    manifestLink.rel = 'manifest';
-                    document.head.appendChild(manifestLink);
-                }
+                if (!manifestLink) { manifestLink = document.createElement('link'); manifestLink.rel = 'manifest'; document.head.appendChild(manifestLink); }
                 manifestLink.href = manifestUrl;
             } catch (e) {}
         }
@@ -3641,11 +3681,9 @@
                     }
                 } catch (e) {}
             }
-            const club = getActiveClub();
-            const clubName = club ? club.name : '하남여성회';
             const titleEl = document.getElementById('install-app-title');
             const previewImg = document.getElementById('install-app-icon-preview');
-            if (titleEl) titleEl.textContent = `${clubName} 테니스 앱`;
+            if (titleEl) titleEl.textContent = `${CLUB_NAME} 테니스 앱`;
             if (previewImg) previewImg.src = generateClubAppIconDataUrl();
             const btn = document.getElementById('btn-native-pwa-install');
             if (btn) btn.classList.toggle('hidden', !deferredInstallPrompt);
@@ -3656,9 +3694,7 @@
             copyToClipboard(location.href, '📋 주소가 복사되었습니다! Safari 주소창에 붙여넣기 후 홈 화면에 추가하세요.');
         }
 
-        function closeInstallAppModal() {
-            document.getElementById('install-app-modal').classList.add('hidden');
-        }
+        function closeInstallAppModal() { document.getElementById('install-app-modal').classList.add('hidden'); }
 
         async function triggerNativePwaInstall() {
             if (!deferredInstallPrompt) return;
